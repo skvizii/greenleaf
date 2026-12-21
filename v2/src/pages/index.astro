@@ -1,0 +1,125 @@
+---
+import geom from '../geom.json'
+import products from '../products.json'
+const sections={catalog:'Продукция',about:'О компании',partner:'Партнёрство',faq:'Вопросы',contacts:'Контакты'}
+const categories=['Уход за лицом','Макияж и парфюм','Уход за волосами','Уход за телом','Уход за зубами','Личная гигиена','Для детей','Здоровье','Для дома','Другие товары']
+const covers=[[0,2,1,3,8],[4,6,5,7,9]]
+const photos=['naborkrem15.jpg','c152.png','c158.png','c207.png','naborkrem17.jpg','stakan14.jpg','c320.png','c350.png','naborkrem11.jpg','c483.png']
+const counts=categories.map((_,i)=>products.filter(row=>row[0]===i).length)
+const countLabel=(n:number)=>n+' '+(n%100>=11&&n%100<=14?'товаров':n%10===1?'товар':[2,3,4].includes(n%10)?'товара':'товаров')
+const names=['Фиолетовый','Кремовый','Здоровье']
+const videos=['Презентация компании','Greenleaf по всему миру','Сертификаты','Greenleaf в России','Что такое Greenleaf','Фоновый ролик Greenleaf']
+const social=[['Telegram','https://t.me/fifa1978'],['WhatsApp','https://wa.me/79671080068'],['ВКонтакте','https://vk.ru/fifa1978']]
+const external="https://xn--80aaajcmapeahqleykmtil0bk6a7d8m.xn--p1ai/виталий-бугров-г-клин/"
+const qa=[
+['Как заказать продукцию?','Выберите товар в каталоге и отправьте Виталию его название или артикул. У него можно уточнить наличие, текущую цену и условия доставки.'],
+['Чем отличаются цены в каталоге?','Первая цена указана для покупателя, вторая — для партнёра. Для некоторых товаров в прайсе отдельно указаны купоны. Уточните у Виталия, как их использовать.'],
+['Что входит в стартовый пакет?','В презентации указан пакет «Платина» за 28 900 ₽ и один из трёх подарочных наборов на выбор. Компания формирует и отправляет набор новому партнёру бесплатно. Перед оформлением уточните доступные варианты.'],
+['Как рассчитывается вознаграждение?','В презентации описаны ежедневные и ежемесячные выплаты. Право на них и сумма зависят от выполнения условий партнёрской программы. Обсудите с Виталием правила и расходы до оплаты пакета.']]
+const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,63,63,43],[69,72,60,49],[71,81,65,39],[70,66,70,20]],[[206,63,63,40],[207,74,59,49],[221,84,65,37],[209,68,70,29]]]
+---
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Greenleaf в Клину — каталог продукции и партнёрство с Виталием Бугровым</title>
+<meta name="description" content="Каталог Greenleaf с ценами для покупателей и партнёров. Сравните подарочные наборы, изучите условия программы и свяжитесь с Виталием Бугровым в Клину."/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<meta property="og:title" content="Greenleaf в Клину · Виталий Бугров"/><meta property="og:image" content="./m/p1.png"/>
+<link rel="icon" href="./m/p1.png"/><link rel="stylesheet" href="./main.css"/>
+<link rel="preload" href="./studio.jpg" as="image"/>
+<script is:inline defer src="./gsap.min.js"></script><script is:inline defer src="./catalog.js"></script><script is:inline defer src="./ui.js"></script>
+</head>
+<body id="top">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="winter" viewBox="0 0 64 48">
+ <path fill="#ac1f24" d="M7 25C8 13 12 3 19 3C34 1 50 9 57 29L15 31L17 14Z"/>
+ <path fill="#df3435" d="M8 22Q12 5 19 4C32 0 50 10 54 25L19 28C20 20 24 13 20 10C15 9 13 15 8 22Z"/>
+ <path fill="#f35144" d="M20 5C33 2 44 12 48 19Q35 8 27 9Z"/>
+ <path fill="#a61723" d="M27 27Q37 20 39 15Q38 22 36 27ZM15 25L21 12L19 25Z"/>
+ <path fill="#fffdf5" stroke="#dddcd3" stroke-width="1" d="M15 27Q14 24 18 24Q22 21 28 22Q38 20 46 22Q54 22 58 26Q62 26 61 31L60 35Q59 38 55 37Q37 32 19 36Q13 37 13 33Q11 29 15 27Z"/>
+ <path fill="#e1e4dc" d="M14 31Q15 35 20 33Q40 29 56 34Q59 35 61 30Q61 38 55 36Q38 32 18 36Q12 36 14 31Z"/>
+ <circle fill="#fffdf6" stroke="#dddcd3" stroke-width="1" cx="9" cy="24" r="7.5"/>
+ <path fill="#e6e5dc" d="M3 25Q10 32 16 22Q16 30 9 31Q3 30 3 25"/>
+</symbol></svg>
+<a class="skip" href="#catalog">К продукции</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
+<nav id="menu">{Object.entries(sections).map(([id,t])=><a href={'#'+id}>{t}</a>)}</nav>
+<div class="tools"><button class="search" aria-label="Поиск по каталогу" data-cat="-1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+<button class="pill" data-chat>Связаться <svg class="ne"><use href="#arr"/></svg></button>
+<button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
+</div></header>
+<main>
+<section class="hero">
+<div class="studio"><img src="./studio.jpg" fetchpriority="high" alt="" class="wall"/><div class="canopy" aria-hidden="true"></div>
+{scenes.map((scene,i)=><div class="scene" hidden={i!==0}>{scene.map(([n,x,y,size])=>{
+const [w,h,l,t,a,b]=geom[n as unknown as keyof typeof geom]
+return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} data-id={products.findIndex(p=>p[6]==='c'+n+'.png')} class="bottle" style={'left:'+x+'%;top:'+y+'%;height:'+size+'%;aspect-ratio:'+a+'/'+b}><span><img alt="" src={'./m/c'+n+'.png'} style={'width:'+100*w/a+'%;left:'+-100*l/a+'%;top:'+-100*t/b+'%'}/></span></button>
+})}</div>)}
+</div>
+<div class="product-tip" role="tooltip" id="product-tip" hidden><span></span><b></b></div>
+<div class="wrap intro">
+<div class="copy">
+<div class="eyebrow">Greenleaf в России</div>
+<h1>Красота и забота<br/><em>каждый день<svg class="swash" aria-hidden="true" viewBox="0 0 500 23" preserveAspectRatio="none"><path d="M3 19C94 5 282 -2 435 6Q476 8 496 12C498 13 496 15 493 15C356 3 163 8 18 22Q1 23 3 19Z"/></svg></em></h1>
+<p>Косметика, средства для ухода за собой и&nbsp;товары для дома от Greenleaf</p>
+<div class="actions"><a href="#catalog" class="pill">Смотреть каталог <svg><use href="#arr"/></svg></a><a href="#partner" class="pill light">Стать партнёром</a></div>
+</div>
+<a class="profile" href="#contacts"><img src="./m/p3.jpg" alt=""/><span><b>Виталий Бугров</b><small>Старший директор · Клин</small></span><svg class="ne"><use href="#arr"/></svg></a>
+<div class="pager"><button class="circle prev" aria-label="Предыдущая коллекция"><svg><use href="#arr"/></svg></button><span aria-live="polite">01 / 03</span><button class="circle next" aria-label="Следующая коллекция"><svg><use href="#arr"/></svg></button></div>
+</div>
+</section>
+<div class="collection"><section class="wrap block" id="catalog">
+<div class="heading"><h2>Каталог продукции</h2><button class="textlink" data-cat="-1">Все товары <svg><use href="#arr"/></svg></button></div>
+<div class="rail" aria-label="Категории товаров">{covers.map(page=><div class="spread">{page.map(i=>
+<button data-cat={i} class:list={['category',{'still':photos[i].endsWith('jpg')}]}>
+<img loading="lazy" src={'./m/'+photos[i]} alt=""/>
+<span class="cat-copy"><span>{categories[i]}</span><small>{countLabel(counts[i])}</small></span><svg class="ne"><use href="#arr"/></svg>
+</button>)}</div>)}</div>
+<div class="heading foot"><a class="textlink" href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF <svg class="ne"><use href="#arr"/></svg></a>
+<div class="actions"><span id="spread-number" aria-live="polite">01 / 02</span>{['Назад','Вперёд'].map((a,i)=><button class={'circle '+(i?'next':'prev')} aria-label={a+' по категориям'}><svg><use href="#arr"/></svg></button>)}</div></div>
+</section></div>
+<section id="about" class="tint"><div class="wrap block split">
+<div><div class="eyebrow">О компании</div><h2>Мир Greenleaf</h2>
+<p>Greenleaf выпускает товары для всей семьи. В ассортименте есть косметика и парфюмерия, средства гигиены, бытовая химия, изделия из бамбука и хлопка, продукты и напитки.</p>
+<details><summary>Миссия и ценности</summary><p>Свою миссию Greenleaf формулирует так — сделать людей счастливее, здоровее, красивее и богаче. Среди ценностей компании — гармония, альтруизм, честность, преданность делу, полная отдача и стремление к новому.</p></details>
+<details><summary>Стратегия и планы</summary><p>Компания стремится предлагать качественные товары по доступной цене по всему миру, стать одним из лучших работодателей и создать крупную международную площадку для продажи продукции.</p></details>
+</div>
+<div class="film-panel">
+<button class="preview-toggle" type="button" aria-label="Приостановить превью" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/><path d="M6 3l15 9-15 9z"/></svg>
+</button>
+<button class="film" data-video="0"><img loading="lazy" src="./m/p6.jpg" alt=""/><video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><span>▶　Смотреть видео · 9:21</span></button>
+<details><summary>Все видео о Greenleaf</summary>{videos.map((v,i)=><button class="row" data-video={i}>{v}<svg class="ne"><use href="#arr"/></svg></button>)}</details></div>
+</div></section>
+<section id="partner"><div class="wrap block">
+<div class="partner-feature">
+<div><div class="eyebrow">Партнёрство</div><h2>Как стать партнёром</h2>
+<p>Партнёры приглашают новых покупателей и участников в свою команду. Размер вознаграждения зависит от условий программы. Доход не гарантирован.</p>
+<div class="actions"><button class="pill" data-chat>Обсудить с Виталием <svg class="ne"><use href="#arr"/></svg></button><button class="pill light" data-slides>Презентация · 27 слайдов</button></div></div>
+<div class="portraits">
+<button class="team-photo" data-photo="22" aria-label="Команда на сцене. Открыть слайд 23"><img loading="lazy" src="./m/p40.jpg" alt="Участники встречи Greenleaf на сцене"/></button>
+<button class="guests-photo" data-photo="21" aria-label="Гости встречи. Открыть слайд 22"><img loading="lazy" src="./m/p39.jpg" alt="Гости в зале на встрече Greenleaf"/></button>
+</div></div>
+<div class="steps">{[['28 900 ₽','Стартовый пакет','Пакет «Платина» оплачивается один раз. В подарок вы выбираете один из трёх наборов продукции.'],['50%','Скидка в презентации','После регистрации вы получаете партнёрское место в системе. У некоторых товаров скидка отличается от 50%. Сверьте обе цены в каталоге.'],['275 PV','Объём набора','PV — баллы для учёта объёма продукции в программе. Состав наборов различается, количество баллов одинаковое.']].map(([n,t,p])=><div><strong>{n}</strong><h3>{t}</h3><p>{p}</p></div>)}</div>
+</div></section>
+<div class="grove grove-sets"><section class="wrap block" id="sets"><div class="heading"><h2>Подарочные наборы</h2><button class="textlink" data-compare>Сравнить состав <svg><use href="#arr"/></svg></button></div>
+<div class="sets">{names.map((n,i)=><button data-kit={i}><img src={'./m/p'+(45+i)+'.png'} loading="lazy" alt=""/><b>{n}</b><span>Состав набора <svg><use href="#arr"/></svg></span></button>)}</div></section></div>
+<section class="wrap block split" id="faq"><h2>Частые вопросы</h2><div>{qa.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+<section class="tint" id="contacts"><div class="wrap block split">
+<img src="./m/p3.jpg" loading="lazy" alt="Виталий Бугров" class="portrait"/>
+<div><div class="eyebrow">Старший директор · Клин</div><h2>Виталий Бугров</h2><p>Помогу подобрать продукцию, разобраться в ценах и условиях партнёрства. Напишите мне в удобном мессенджере.</p>
+<div id="channels">{social.map(([a,url])=><a href={url} class="row" target="_blank" rel="noopener noreferrer">{a} <svg class="ne"><use href="#arr"/></svg></a>)}</div></div></div></section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Виталий Бугров · Клин</small><a href={external} target="_blank" rel="noopener noreferrer">Исходный каталог ↗</a><a href="#top">Наверх ↑</a></footer>
+<dialog id="shop" aria-label="Каталог продукции">
+<div class="dhead"><h2>Каталог</h2><button data-close aria-label="Закрыть">×</button></div>
+<div class="filters"><input type="search" aria-label="Найти товар" placeholder="Название или артикул"/><select aria-label="Категория"><option value="-1">Все категории</option>{categories.map((s,i)=><option value={i}>{s}</option>)}</select><select aria-label="Раздел"></select></div>
+<div class="results" role="status"></div><div class="grid"></div><button class="pill more">Показать ещё</button>
+<p>Здесь представлена часть ассортимента. Наличие, цены и условия использования купонов уточняйте у Виталия.</p>
+<div class="actions"><button class="pill" data-chat>Написать Виталию</button><a href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF ↗</a><a href={external} target="_blank" rel="noopener">Исходный каталог ↗</a></div>
+</dialog>
+<dialog id="view" aria-labelledby="title"><div class="dhead"><h2 id="title"></h2><button data-close aria-label="Закрыть">×</button></div><div class="content"></div></dialog>
+<dialog id="chat" aria-label="Связаться с Виталием"><div class="dhead"><h2>Виталий Бугров</h2><button data-close aria-label="Закрыть">×</button></div><p>Выберите, где вам удобнее написать.</p></dialog>
+</body></html>
