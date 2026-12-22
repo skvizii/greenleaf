@@ -46,7 +46,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
       <div class="eyebrow">Партнёрская программа</div>
       <h1>Маркетинг<br/><em>Greenleaf</em></h1>
       <p>Виталий Бугров объясняет, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
-      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a><a class="textlink" href="../#health">Набор «Здоровье» <svg class="ne"><use href="#arr"/></svg></a></div>
+      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
     </div>
     <div class="lesson">
       <div class="player">
@@ -94,28 +94,6 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
           {['Бронза · 55 PV','Серебро · 110 PV','Золото · 165 PV','Платина · 275 PV','Бриллиант · 825 PV','Корона · 1 650 PV'].map((name,i)=><option value={i} selected={i===3}>{name}</option>)}
         </select>
       </label>
-      <div id="platinum">
-        <div class="pack-options" role="group" aria-label="Стартовый набор «Платина»">
-          <button type="button" data-kit-price="base" aria-pressed="true"><b>28 900 ₽</b><span>3 состава на выбор</span></button>
-          <button type="button" data-kit-price="health" aria-pressed="false"><b>35 000 ₽</b><span>1 состав · «Здоровье»</span></button>
-        </div>
-        <div id="base-pack">
-          <label class="package">Подарочный набор
-            <select id="gift">
-              <option value="">Выберите один из трёх</option>
-              <option value="purple">Фиолетовый</option>
-              <option value="cream">Кремовый</option>
-              <option value="cup">«Здоровье» со стаканом Kardli</option>
-            </select>
-          </label>
-          <a class="textlink" href="../#sets">Сравнить три состава ↗</a>
-        </div>
-        <div id="health-pack" hidden>
-          <p>«Здоровье» с маслом криля. В наборе 10 баночек капсул, 5 тюбиков зубной пасты и 5 кусков мыла.</p>
-          <a class="textlink" href="../#health">Подробнее о наборе ↗</a>
-        </div>
-        <p>Оба варианта дают <strong>275 PV</strong>. При одинаковых условиях бонусы совпадают.</p>
-      </div>
       <p id="mode-help"></p>
       <div id="simple">
         <div id="day">
@@ -176,7 +154,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
       </div>
       <details class="tip">
         <summary id="hint">Что такое баллы и группы?</summary>
-        <p>PV — баллы за товары. Оба стартовых пакета «Платина» за 28 900 ₽ и за 35 000 ₽ дают по 275 PV. Бонусы зависят от баллов.</p>
+        <p>PV — баллы за товары. Пакету «Платина» соответствует 275 PV. Бонусы зависят от баллов.</p>
         <div id="day-help">
           <p>У вас две группы партнёров. Посмотрите, куда попал каждый новый покупатель. Если все в одной группе, командный бонус равен нулю.</p>
           <button data-time="61">Как устроены группы · 1:01</button>
@@ -211,7 +189,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   <div class="wrap block split">
     <div><h2>Что важно учесть</h2><p>Перед регистрацией уточните у Виталия действующие условия для вашего пакета и статуса.</p><a href="../#contacts" class="pill">Спросить Виталия <svg class="ne"><use href="#arr"/></svg></a></div>
     <div>
-      <details><summary>Чем отличаются PV и рубли?</summary><p>PV — баллы, которые компания присваивает товарам и наборам. В расчёте участвуют баллы, а не цена покупки. В обоих вариантах «Платины» по 275 PV. За 28 900 ₽ выбирают один из трёх подарочных наборов. За 35 000 ₽ состав один — «Здоровье» с маслом криля.</p></details>
+      <details><summary>Чем отличаются PV и рубли?</summary><p>PV — баллы, которые компания присваивает товарам и наборам. В расчёте участвуют баллы, а не цена покупки. Пакету «Платина» соответствует 275 PV.</p></details>
       <details><summary>Что считать закрытым уровнем?</summary><p>В примере из видео партнёры слева и справа на одной глубине приобрели по пакету «Платина». За такой уровень начисляют 88 условных единиц. Укажите число подтверждённых уровней для выбранного пакета. Для смешанных пар уточните расчёт у Виталия.</p></details>
       <details><summary>Как учитываются покупки за месяц?</summary><p>Введите только объём, за который вам положен бонус. Он зависит от личной активности, ранга и того, какие уровни компания учитывает. Для первых трёх пакетов в видео указано ограничение до 10-го уровня, для «Платины» и выше — до 50-го. Возврат за свои покупки начисляют в следующем месяце.</p></details>
       <details><summary>Какие выплаты остались за рамками расчёта?</summary><p>Дневные бонусы за регистрации, уровни и купоны считаются отдельно от ежемесячных бонусов за покупки. Калькулятор не умножает один день на 30. Лидерские бонусы и премии директоров зависят от квалификации и оборота компании, поэтому в сумму не входят.</p></details>
@@ -238,5 +216,5 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   </div>
   <p role="status" id="copy-result"></p>
 </dialog>
-<footer class="wrap"><a href="../">← На главную</a><a href="../#health">Стартовый набор «Здоровье»</a><a href="#top">Наверх ↑</a></footer>
+<footer class="wrap"><a href="../">← На главную</a><a href="#top">Наверх ↑</a></footer>
 </body></html>
