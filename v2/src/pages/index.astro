@@ -35,12 +35,13 @@ const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,6
 <body id="top">
 <Symbols/>
 <a class="skip" href="#catalog">К продукции</a>
-<header><div class="wrap bar">
+<header><div class="wrap bar with-centers">
 <a class="brand" href="#top"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
 <nav id="menu">{Object.entries(sections).map(([id,t])=><a href={id==='marketing'?'./marketing/':'#'+id}>{t}</a>)}</nav>
 <div class="tools"><button class="search" aria-label="Поиск по каталогу" data-cat="-1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button class="pill" data-chat>Связаться <svg class="ne"><use href="#arr"/></svg></button>
 <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
+<a class="centers-cta" href="./centers/"><svg class="centers-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14.7 4 9a8 8 0 1 1 16 0c0 5.7-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>Сервисные центры</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
 </div></header>
 <main>
 <section class="hero">
@@ -71,7 +72,6 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 </button>)}</div>)}</div>
 <div class="heading foot"><a class="textlink" href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF <svg class="ne"><use href="#arr"/></svg></a>
 <div class="actions"><span id="spread-number" aria-live="polite">01 / 02</span>{['Назад','Вперёд'].map((a,i)=><button class={'circle '+(i?'next':'prev')} aria-label={a+' по категориям'}><svg><use href="#arr"/></svg></button>)}</div></div>
-<div class="actions" style="margin-top:24px"><a class="pill light" href="./centers/">Сервисные центры <svg><use href="#arr"/></svg></a></div>
 </section></div>
 <section id="about" class="tint"><div class="wrap block split">
 <div><div class="eyebrow">О компании</div><h2>Мир Greenleaf</h2>
