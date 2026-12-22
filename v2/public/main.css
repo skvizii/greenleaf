@@ -223,3 +223,37 @@ footer .brand-mark svg{top:-22%}
  .large .film span{position:static;display:block;padding:12px;max-width:none;border-radius:0}
  .large .film video{height:auto;aspect-ratio:16/10}
 }
+
+@media(min-width:1101px) and (max-width:1340px){
+  nav{gap:1.55vw;font-size:.86rem}
+  .bar,.tools{gap:12px}
+}
+.marketing-link{margin-top:16px;color:#dae9b5}
+.health{display:grid;grid-template-columns:1.03fr 1.15fr;align-items:center;gap:7%}
+.health h2{text-wrap:balance;max-width:18ch}
+.health-cost,.health-photo span{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.health-cost{margin-top:22px;font-size:1.03rem}
+.health-cost strong{font:520 clamp(1.6rem,2.1vw,2.25rem)/1.2 Geologica,sans-serif;letter-spacing:-.04em}
+.health-cost span{padding-left:14px;border-left:1px solid #aeb8a9}
+.contents-list{padding:0;margin:20px 0 28px;list-style:none}
+.contents-list li{display:flex;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);color:#384c41}
+.contents-list b{font:550 1.2rem/1 Geologica,sans-serif;min-width:1.8em;color:var(--ink)}
+.health .actions{gap:12px 24px}
+.health-photo div{aspect-ratio:1.85;overflow:hidden;border-radius:22px;background:#ededea}
+.health-photo img{width:100%;height:auto;transform:translateY(-43.8%)}
+.health-photo span{margin-top:10px;font-size:.87rem;gap:8px;justify-content:flex-end}
+.health-photo:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){
+  .health{grid-template-columns:1fr;gap:26px}
+  .health-info{display:contents}
+  .health h2{max-width:100%}
+  .health .eyebrow{margin-bottom:-12px}
+  .health-photo{grid-row:3}
+  .health-cost,.contents-list{margin:0}
+  .contents-list{margin-top:-16px}
+}
+@media(max-width:480px){
+  .health-cost{gap:9px;font-size:.9rem}
+  .health-cost span{padding-left:9px}
+  .health-photo div{border-radius:14px}
+}

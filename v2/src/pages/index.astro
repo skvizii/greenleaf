@@ -1,7 +1,8 @@
 ---
+import Symbols from '../Symbols.astro'
 import geom from '../geom.json'
 import products from '../products.json'
-const sections={catalog:'Продукция',about:'О компании',partner:'Партнёрство',faq:'Вопросы',contacts:'Контакты'}
+const sections={catalog:'Продукция',about:'О компании',partner:'Партнёрство',marketing:'Маркетинг',faq:'Вопросы',contacts:'Контакты'}
 const categories=['Уход за лицом','Макияж и парфюм','Уход за волосами','Уход за телом','Уход за зубами','Личная гигиена','Для детей','Здоровье','Для дома','Другие товары']
 const covers=[[0,2,1,3,8],[4,6,5,7,9]]
 const photos=['naborkrem15.jpg','c152.png','c158.png','c207.png','naborkrem17.jpg','stakan14.jpg','c320.png','c350.png','naborkrem11.jpg','c483.png']
@@ -14,7 +15,7 @@ const external="https://xn--80aaajcmapeahqleykmtil0bk6a7d8m.xn--p1ai/витал�
 const qa=[
 ['Как заказать продукцию?','Выберите товар в каталоге и отправьте Виталию его название или артикул. У него можно уточнить наличие, текущую цену и условия доставки.'],
 ['Чем отличаются цены в каталоге?','Первая цена указана для покупателя, вторая — для партнёра. Для некоторых товаров в прайсе отдельно указаны купоны. Уточните у Виталия, как их использовать.'],
-['Что входит в стартовый пакет?','В презентации указан пакет «Платина» за 28 900 ₽ и один из трёх подарочных наборов на выбор. Компания формирует и отправляет набор новому партнёру бесплатно. Перед оформлением уточните доступные варианты.'],
+['Что входит в стартовый пакет?','В презентации указан пакет «Платина» за 28 900 ₽ с одним из трёх подарочных наборов на выбор. Компания отправляет подарок бесплатно. Есть и отдельный вариант за 35 000 ₽ — стартовый набор «Здоровье» из 20 товаров. Уточните у Виталия, какие варианты доступны сейчас.'],
 ['Как рассчитывается вознаграждение?','В презентации описаны ежедневные и ежемесячные выплаты. Право на них и сумма зависят от выполнения условий партнёрской программы. Обсудите с Виталием правила и расходы до оплаты пакета.']]
 const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,63,63,43],[69,72,60,49],[71,81,65,39],[70,66,70,20]],[[206,63,63,40],[207,74,59,49],[221,84,65,37],[209,68,70,29]]]
 ---
@@ -26,39 +27,17 @@ const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,6
 <meta name="robots" content="noindex,nofollow"/>
 <meta name="referrer" content="no-referrer"/>
 <meta property="og:title" content="Greenleaf в Клину · Виталий Бугров"/><meta property="og:image" content="./m/p1.png"/>
-<script is:inline>
-  // Keep the home page at the top after reload, but preserve explicit section links.
-  if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    const restoration = history.scrollRestoration
-    history.scrollRestoration = 'manual'
-    addEventListener('pageshow', () => {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-        history.scrollRestoration = restoration
-      }))
-    }, { once: true })
-  }
-</script>
+<script is:inline src="./restore.js"></script>
 <link rel="icon" href="./m/p1.png"/><link rel="stylesheet" href="./main.css"/>
 <link rel="preload" href="./studio.jpg" as="image"/>
 <script is:inline defer src="./gsap.min.js"></script><script is:inline defer src="./catalog.js"></script><script is:inline defer src="./ui.js"></script>
 </head>
 <body id="top">
-<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
-<symbol id="winter" viewBox="0 0 64 48">
- <path fill="#ac1f24" d="M7 25C8 13 12 3 19 3C34 1 50 9 57 29L15 31L17 14Z"/>
- <path fill="#df3435" d="M8 22Q12 5 19 4C32 0 50 10 54 25L19 28C20 20 24 13 20 10C15 9 13 15 8 22Z"/>
- <path fill="#f35144" d="M20 5C33 2 44 12 48 19Q35 8 27 9Z"/>
- <path fill="#a61723" d="M27 27Q37 20 39 15Q38 22 36 27ZM15 25L21 12L19 25Z"/>
- <path fill="#fffdf5" stroke="#dddcd3" stroke-width="1" d="M15 27Q14 24 18 24Q22 21 28 22Q38 20 46 22Q54 22 58 26Q62 26 61 31L60 35Q59 38 55 37Q37 32 19 36Q13 37 13 33Q11 29 15 27Z"/>
- <path fill="#e1e4dc" d="M14 31Q15 35 20 33Q40 29 56 34Q59 35 61 30Q61 38 55 36Q38 32 18 36Q12 36 14 31Z"/>
- <circle fill="#fffdf6" stroke="#dddcd3" stroke-width="1" cx="9" cy="24" r="7.5"/>
- <path fill="#e6e5dc" d="M3 25Q10 32 16 22Q16 30 9 31Q3 30 3 25"/>
-</symbol></svg>
+<Symbols/>
 <a class="skip" href="#catalog">К продукции</a>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
-<nav id="menu">{Object.entries(sections).map(([id,t])=><a href={'#'+id}>{t}</a>)}</nav>
+<nav id="menu">{Object.entries(sections).map(([id,t])=><a href={id==='marketing'?'./marketing/':'#'+id}>{t}</a>)}</nav>
 <div class="tools"><button class="search" aria-label="Поиск по каталогу" data-cat="-1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button class="pill" data-chat>Связаться <svg class="ne"><use href="#arr"/></svg></button>
 <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
@@ -110,13 +89,32 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <div class="partner-feature">
 <div><div class="eyebrow">Партнёрство</div><h2>Как стать партнёром</h2>
 <p>Партнёры приглашают новых покупателей и участников в свою команду. Размер вознаграждения зависит от условий программы. Доход не гарантирован.</p>
-<div class="actions"><button class="pill" data-chat>Обсудить с Виталием <svg class="ne"><use href="#arr"/></svg></button><button class="pill light" data-slides>Презентация · 27 слайдов</button></div></div>
+<div class="actions"><button class="pill" data-chat>Обсудить с Виталием <svg class="ne"><use href="#arr"/></svg></button><button class="pill light" data-slides>Презентация · 27 слайдов</button></div>
+<a class="textlink marketing-link" href="./marketing/">Маркетинг и калькулятор доходов <svg><use href="#arr"/></svg></a></div>
 <div class="portraits">
 <button class="team-photo" data-photo="22" aria-label="Команда на сцене. Открыть слайд 23"><img loading="lazy" src="./m/p40.jpg" alt="Участники встречи Greenleaf на сцене"/></button>
 <button class="guests-photo" data-photo="21" aria-label="Гости встречи. Открыть слайд 22"><img loading="lazy" src="./m/p39.jpg" alt="Гости в зале на встрече Greenleaf"/></button>
 </div></div>
-<div class="steps">{[['28 900 ₽','Стартовый пакет','Пакет «Платина» оплачивается один раз. В подарок вы выбираете один из трёх наборов продукции.'],['50%','Скидка в презентации','После регистрации вы получаете партнёрское место в системе. У некоторых товаров скидка отличается от 50%. Сверьте обе цены в каталоге.'],['275 PV','Объём набора','PV — баллы для учёта объёма продукции в программе. Состав наборов различается, количество баллов одинаковое.']].map(([n,t,p])=><div><strong>{n}</strong><h3>{t}</h3><p>{p}</p></div>)}</div>
+<div class="steps">{[['28 900 ₽','Стартовый пакет','Цена «Платины» в презентации. Разовый платёж включает один из трёх подарочных наборов на выбор. Вариант «Здоровье» за 35 000 ₽ показан ниже.'],['50%','Скидка в презентации','После регистрации вы получаете партнёрское место в системе. У некоторых товаров скидка отличается от 50%. Сверьте обе цены в каталоге.'],['275 PV','Объём набора','PV — баллы для учёта объёма продукции в программе. Состав наборов различается, количество баллов одинаковое.']].map(([n,t,p])=><div><strong>{n}</strong><h3>{t}</h3><p>{p}</p></div>)}</div>
 </div></section>
+<section id="health" class="wrap block health" aria-labelledby="health-title">
+  <div class="health-info">
+    <div class="eyebrow">Пакет «Платина»</div>
+    <h2 id="health-title">Стартовый набор «Здоровье»</h2>
+    <div class="health-cost"><strong>35 000 ₽</strong><span>275 PV</span><span>20 товаров</span></div>
+    <ul class="contents-list">
+      <li><b>10</b><span>баночек гелевых капсул с маслом криля Nilrich</span></li>
+      <li><b>5</b><span>тюбиков зубной пасты CARICH с морскими водорослями без фтора</span></li>
+      <li><b>5</b><span>кусков питательного мыла Greenleaf с молоком горной козы</span></li>
+    </ul>
+    <div class="actions"><button class="pill" data-chat>Уточнить наличие <svg class="ne"><use href="#arr"/></svg></button>
+    <a class="textlink" href="./marketing/#calculator">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
+  </div>
+  <a class="health-photo" href="./partner/health.jpg" target="_blank" rel="noopener">
+    <div><img src="./partner/health.jpg" width="1024" height="1280" loading="lazy" alt="Масло криля Nilrich, зубная паста CARICH и мыло Greenleaf"/></div>
+    <span>Открыть листовку целиком <svg class="ne"><use href="#arr"/></svg></span>
+  </a>
+</section>
 <div class="grove grove-sets"><section class="wrap block" id="sets"><div class="heading"><h2>Подарочные наборы</h2><button class="textlink" data-compare>Сравнить состав <svg><use href="#arr"/></svg></button></div>
 <div class="sets">{names.map((n,i)=><button data-kit={i}><img src={'./m/p'+(45+i)+'.png'} loading="lazy" alt=""/><b>{n}</b><span>Состав набора <svg><use href="#arr"/></svg></span></button>)}</div></section></div>
 <section class="wrap block split" id="faq"><h2>Частые вопросы</h2><div>{qa.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>

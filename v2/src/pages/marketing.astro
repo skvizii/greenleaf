@@ -1,0 +1,118 @@
+---
+import Symbols from '../Symbols.astro'
+const chapters = [
+  [0, 'Стартовые наборы'], [44, 'Личные приглашения'], [61, 'Командный бонус'],
+  [81, 'Бонус за уровни'], [109, 'Перевод баллов в рубли'], [251, 'Приобретение купонов'],
+  [269, 'Повторные покупки'], [303, 'Возврат за личные покупки'], [317, 'Покупки в двух группах'],
+  [515, 'Лидерские бонусы и премии'], [584, 'Как сохранить активность']
+] as const
+const fields = [
+ ['left','Левая группа','PV'],['right','Правая группа','PV'],
+ ['direct','Личные приглашения','PV'],['pairs','Закрытые уровни','шт.'],
+ ['used','Уже начислено за уровни в этом месяце','у. е.'],['coupon','Покупки купонов до 40‑го уровня','у. е.'],
+ ['personal','Ваши покупки','PV'],['binary','Покупки в двух группах','PV'],
+ ['first','1–5-й уровни · 4%','PV'],['second','6–10-й уровни · 3%','PV'],
+ ['third','11–30-й уровни · 1%','PV'],['fourth','31–50-й уровни · 0,5%','PV']
+]
+const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Маркетинг Greenleaf — видео и калькулятор доходов партнёра</title>
+  <meta name="description" content="Посмотрите разбор маркетинг-плана Greenleaf с Виталием Бугровым и рассчитайте примерные бонусы за регистрации и покупки в рублях."/>
+  <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
+  <meta property="og:title" content="Маркетинг Greenleaf и калькулятор доходов"/>
+  <meta property="og:image" content="../partner/cover.jpg"/>
+  <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
+  <link rel="stylesheet" href="../marketing.css"/>
+  <script is:inline defer src="../marketing.js"></script>
+</head>
+<body id="top">
+<Symbols/>
+<a class="skip" href="#calculator">К калькулятору</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><span class="brand-mark"><img src="../m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
+  <nav id="menu"><a href="../#catalog">Продукция</a><a href="../#about">О компании</a><a href="../#partner">Партнёрство</a><a aria-current="page" href="#top">Маркетинг</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a></nav>
+  <div class="tools"><a class="pill" href="../#contacts">Связаться <svg class="ne"><use href="#arr"/></svg></a>
+  <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
+</div></header>
+<main>
+<section class="grove plan">
+  <div class="wrap plan-layout">
+    <div>
+      <div class="eyebrow">Партнёрская программа</div>
+      <h1>Маркетинг<br/><em>Greenleaf</em></h1>
+      <p>Виталий Бугров объясняет, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
+      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a><a class="textlink" href="../#health">Набор «Здоровье» <svg class="ne"><use href="#arr"/></svg></a></div>
+    </div>
+    <div class="lesson">
+      <div class="player">
+      <video id="lesson" aria-label="Виталий Бугров о маркетинг-плане Greenleaf" controls playsinline preload="none" width="540" height="304" poster="../partner/cover.jpg" src="../partner/marketing.mp4"></video>
+      <button id="watch" type="button" aria-label="Смотреть видео о маркетинге Greenleaf" hidden>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg>Смотреть видео</span>
+      </button></div>
+      <div class="lesson-tools">
+        <details id="chapters">
+          <summary>Главы видео <span>10:20</span></summary>
+          <div>{chapters.map(([time,name])=><button type="button" data-time={time}><span>{stamp(time)}</span>{name}</button>)}</div>
+        </details>
+        <a href="../partner/original.mp4" rel="noopener" target="_blank">Оригинал <svg class="ne"><use href="#arr"/></svg></a>
+      </div>
+      <p id="video-error" hidden>Не удалось запустить видео. Откройте оригинал по ссылке выше.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap block" id="calculator" aria-labelledby="calc-title">
+  <div class="heading">
+    <h2 id="calc-title">Калькулятор доходов</h2>
+    <div class="period" role="group" aria-label="Вид расчёта">
+      <button type="button" data-mode="daily" aria-pressed="true">За день</button>
+      <button type="button" data-mode="monthly" aria-pressed="false">За месяц</button>
+    </div>
+  </div>
+  <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+  <div class="calculation">
+    <div class="inputs">
+      <label class="package">Ваш пакет
+        <select id="tier">
+          {['Бронза · 55 PV','Серебро · 110 PV','Золото · 165 PV','Платина · 275 PV','Бриллиант · 825 PV','Корона · 1 650 PV'].map((name,i)=><option value={i} selected={i===3}>{name}</option>)}
+        </select>
+      </label>
+      <p id="mode-help"></p>
+      <div class="figures">
+      {fields.map(([id,label,unit],i)=><label data-field={id} hidden={i>=6}>
+        <span>{label}</span>
+        <span class="amount"><input id={id} inputmode={id==='pairs'?'numeric':'decimal'} maxlength="12" autocomplete="off" placeholder="0" aria-describedby="errors"/><span>{unit}</span></span>
+      </label>)}
+      </div>
+      <p role="alert" id="errors"></p>
+      <div class="actions"><button type="button" class="textlink" id="example">Подставить пример</button><button type="button" id="reset">Сбросить</button></div>
+    </div>
+    <div class="result-column">
+      <section class="receipt" aria-labelledby="period-title">
+        <h3 id="period-title">Бонусы за день</h3>
+        <output id="total" aria-live="polite">0 ₽</output>
+        <dl id="items"></dl>
+        <p id="limits"></p>
+        <p class="notice">Это пример расчёта по видео. Доход не гарантирован. Расходы и налоги не учтены.</p>
+      </section>
+      <details class="formula"><summary>Как получилась сумма</summary><div id="math"></div></details>
+    </div>
+  </div>
+</section>
+<section class="notes tint">
+  <div class="wrap block split">
+    <div><h2>Что важно учесть</h2><p>Перед регистрацией уточните у Виталия действующие условия для вашего пакета и статуса.</p><a href="../#contacts" class="pill">Спросить Виталия <svg class="ne"><use href="#arr"/></svg></a></div>
+    <div>
+      <details><summary>Чем отличаются PV и рубли?</summary><p>PV — баллы, которые компания присваивает товарам и наборам. В расчёте участвуют баллы, а не цена покупки. У стартового набора «Здоровье» за 35 000 ₽ объём составляет 275 PV.</p></details>
+      <details><summary>Что считать закрытым уровнем?</summary><p>В примере из видео партнёры слева и справа на одной глубине приобрели по пакету «Платина». За такой уровень начисляют 88 условных единиц. Укажите число подтверждённых уровней для выбранного пакета. Для смешанных пар уточните расчёт у Виталия.</p></details>
+      <details><summary>Как учитываются покупки за месяц?</summary><p>Введите только объём, за который вам положен бонус. Он зависит от личной активности, ранга и того, какие уровни компания учитывает. Для первых трёх пакетов в видео указано ограничение до 10-го уровня, для «Платины» и выше — до 50-го. Возврат за свои покупки начисляют в следующем месяце.</p></details>
+      <details><summary>Какие выплаты остались за рамками расчёта?</summary><p>Дневные бонусы за регистрации, уровни и купоны считаются отдельно от ежемесячных бонусов за покупки. Калькулятор не умножает один день на 30. Лидерские бонусы и премии директоров зависят от квалификации и оборота компании, поэтому в сумму не входят.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a href="../">← На главную</a><a href="../#health">Стартовый набор «Здоровье»</a><a href="#top">Наверх ↑</a></footer>
+</body></html>
