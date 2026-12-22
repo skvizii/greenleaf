@@ -120,11 +120,17 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
       <div id="simple">
         <div id="day">
           <div class="tree">
-            <span class="root-node">Вы</span>
+            <h3>Ваша команда</h3>
+            <p class="tree-help">Нажмите на номер, чтобы переместить человека вместе с его веткой. Изменение численности групп выстроит их заново по одному человеку на каждом уровне.</p>
+            <div class="tree-scroll" tabindex="0" role="group" aria-label="Бинарное дерево команды">
+              <div id="binary-map"></div>
+            </div>
+            <p id="placement" role="status"></p>
+            <button type="button" class="textlink" id="compact-tree">Заполнить сначала верхние уровни</button>
             <div class="branches">
               {['west','east'].map((id,i)=><div class="branch" id={id+'-box'}>
                 <label for={id}>{i?'Справа':'Слева'}</label>
-                <div class="people" id={id+'-people'} aria-hidden="true"></div>
+
                 <div class="counter">
                   <button data-step="-1" aria-controls={id} aria-label={'Уменьшить число людей '+(i?'справа':'слева')}>−</button>
                   <input id={id} type="number" value="1" min="0" max="100" inputmode="numeric"/>
@@ -138,6 +144,8 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
           <div class="slider"><label for="invited">Скольких из них пригласили вы?</label><b id="invited-value"></b>
             <input id="invited" type="range" min="0" max="2" value="2"/></div>
           <p id="referral"></p>
+          <div class="slider"><label for="depth">Сколько уровней засчитали?</label><b id="depth-value"></b>
+            <input id="depth" type="range" min="0" max="1" value="1" aria-describedby="level-note"/></div>
           <p id="level-note"></p>
           <details class="tip" id="level-tip">
             <summary>Закрытые уровни <span id="level-count"></span></summary>
@@ -211,6 +219,13 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   </div>
 </section>
 </main>
+<dialog id="move" aria-labelledby="move-title">
+  <div class="dhead"><h2 id="move-title">Переместить участника</h2><button id="cancel-move" aria-label="Закрыть">×</button></div>
+  <p id="move-context"></p>
+  <label class="package">Свободное место<select id="destination"></select></label>
+  <p>После перемещения укажите заново, сколько уровней вам засчитали. Личные приглашения сохранятся.</p>
+  <button class="pill" id="apply-move">Переместить</button>
+</dialog>
 <dialog id="draft" aria-labelledby="draft-title">
   <div class="dhead"><h2 id="draft-title">Обсудить расчёт</h2><button id="close-draft" aria-label="Закрыть">×</button></div>
   <label for="message">Сообщение для Виталия</label>

@@ -210,3 +210,20 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 #platinum>p{margin-top:4px}
 .large .pack-options{grid-template-columns:1fr}
 @media(max-width:480px){.pack-options button{padding:10px}.pack-options b{font-size:1.04rem}.pack-options span{font-size:.81rem}.pack-options b:before{margin-right:5px;vertical-align:0}}
+.tree h3{font-size:1.15rem}
+.tree-help,#placement{font-size:.87rem;margin:8px auto;max-width:48ch}
+.tree-scroll{max-height:410px;overflow:auto;overscroll-behavior:contain}
+#binary-map{position:relative}
+#binary-map svg{position:absolute;inset:0;width:100%;height:100%;stroke:#739583;stroke-width:2}
+#binary-map :is(button,span,small){position:absolute;transform:translate(-50%,-50%);left:50%;display:grid;place-items:center;font-size:.88rem;font-weight:650}
+#binary-map button,#binary-map span{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #6c9077}
+#binary-map span,#binary-map button:hover{background:#164832;color:#fff}
+#binary-map small{background:var(--tint);border-radius:16px;padding:3px 6px}
+#binary-map .credited{background:#d6e9b5}
+#compact-tree{font-size:.86rem;text-decoration:underline;min-height:44px}
+.tree .branches:before,.tree .branches:after{display:none}
+.tree .branches{padding-top:8px}
+#move{width:min(94%,500px)}
+#move .package,#move .pill{margin:18px 0}
+#move p{font-size:.94rem}
+#cancel-move{min-width:44px;height:44px;font-size:1.5rem;text-align:center}

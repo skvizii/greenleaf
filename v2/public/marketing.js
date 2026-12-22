@@ -70,15 +70,141 @@ function amount(id,errors,max=99999999,integer=false){
 function drawSide(id,count,pv,smaller){
   get(id+'-box').classList.toggle('smaller',smaller)
   get(id+'-pv').textContent=fmt(count*pv)+' PV'
-  const box=get(id+'-people')
-  if(box.dataset.count===String(count))return
-  box.dataset.count=count
-  box.replaceChildren()
-  for(let i=0;i<Math.min(count,5);i++){
-    const person=document.createElement('i')
-    box.append(person)
+}
+
+// Один корень и не более двух дочерних позиций у каждого участника.
+const root={id:0,children:[null,null]}
+let counts=[-1,-1],moving,targets=[],lastDrawing=''
+function arrange(left,right,compact=false){
+  counts=[left,right]
+  let id=0
+  counts.forEach((size,side)=>{
+    const nodes=Array.from({length:size},()=>({id:++id,children:[null,null]}))
+    root.children[side]=nodes[0]||null
+    for(let i=1;i<size;i++){
+      const parent=nodes[compact?Math.floor((i-1)/2):i-1]
+      parent.children[compact?(i-1)%2:side]=nodes[i]
+    }
+  })
+  lastDrawing=''
+}
+function walk(node,fn){
+  if(!node)return
+  fn(node)
+  node.children.forEach(child=>walk(child,fn))
+}
+function measure(node){
+  if(!node)return 0
+  node.height=1+Math.max(...node.children.map(measure))
+  node.span=Math.max(1,node.children.reduce((sum,c)=>sum+(c?.span||0),0))
+  return node.height
+}
+function drawMap(levels){
+  const key=counts.join('-')+'-'+levels
+  if(lastDrawing===key)return
+  lastDrawing=key
+  const map=get('binary-map')
+  map.replaceChildren()
+  const half=Math.max(2,...root.children.map(n=>n?.span||0))
+  const width=half*2+1
+  map.style.minWidth=(width*46)+'px'
+  map.style.height=(root.height*58)+'px'
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('aria-hidden','true')
+  map.append(svg)
+  function put(n,x,d,px){
+    if(!n)return
+    const y=d*58+29
+    if(d){
+      const line=document.createElementNS(ns,'line')
+      for(const [k,v] of Object.entries({x1:px+'%',x2:x+'%',y1:y-58,y2:y}))line.setAttribute(k,v)
+      svg.append(line)
+    }
+    const b=document.createElement(d?'button':'span')
+    b.style.left=x+'%'
+    b.style.top=y+'px'
+    b.textContent=d?n.id:'Вы'
+    if(d){
+      b.dataset.node=n.id
+      b.setAttribute('aria-label','Участник '+n.id+', '+(x<50?'слева':'справа')+', уровень '+d+'. Переместить')
+      b.onclick=()=>openMove(n)
+    }
+    map.append(b)
+    if(!d){
+      const shared=Math.min(...n.children.map(c=>c?.height||0))
+      for(let i=1;i<root.height;i++){
+        const label=document.createElement('small')
+        label.style.top=(i*58+29)+'px'
+        label.textContent=i+(i<=levels?' ✓':'')
+        label.className=i<=levels?'credited':i<=shared?'paired':''
+        label.setAttribute('aria-label','Уровень '+i+(i<=levels?' учтён':''))
+        map.append(label)
+      }
+      n.children.forEach((c,j)=>put(c,50+(j?1:-1)*((half+1)/2)*100/width,1,50))
+    }else{
+      let start=x-n.span*50/width
+      n.children.forEach(c=>{
+        if(c){put(c,start+c.span*50/width,d+1,x);start+=c.span*100/width}
+      })
+    }
   }
-  if(count>5)box.append('+'+(count-5))
+  put(root,50,0)
+}
+function openMove(node){
+  moving=node
+  targets=[]
+  const select=get('destination')
+  select.replaceChildren()
+  let origin,weight=0
+  walk(node,()=>weight++)
+  root.children.forEach((branch,i)=>walk(branch,n=>{if(n===node)origin=i}))
+  function slots(parent,side,depth){
+    if(parent===node)return
+    parent.children.forEach((child,index)=>{
+      const group=side??index
+      if(child)slots(child,group,depth+1)
+      else if(counts[group]+weight<=100||group===origin){
+        const label=(group?'Правая':'Левая')+' группа · ур. '+depth+(parent.id?' · под №'+parent.id+(index?' справа':' слева'):' · под вами')
+        select.add(new Option(label,String(targets.length)))
+        targets.push({parent,index})
+      }
+    })
+  }
+  slots(root,null,1)
+  get('move-title').textContent='Участник №'+node.id
+  get('move-context').textContent=targets.length?'Выберите новое место для всей ветки.':'Нет свободного места вне этой ветки.'
+  select.disabled=get('apply-move').disabled=!targets.length
+  get('move').showModal()
+}
+get('cancel-move').onclick=()=>get('move').close()
+function placementChanged(){
+  counts=root.children.map((branch,i)=>{
+    let size=0
+    walk(branch,()=>size++)
+    get(i?'east':'west').value=size
+    return size
+  })
+  lastDrawing=''
+  samples.daily=0
+  exampleLevel=false
+  get('levels').value=0
+  render()
+}
+get('apply-move').onclick=()=>{
+  const {parent,index}=targets[get('destination').selectedIndex]
+  walk(root,n=>{
+    const i=n.children.indexOf(moving)
+    if(i>=0)n.children[i]=null
+  })
+  parent.children[index]=moving
+  get('move').close()
+  placementChanged()
+  document.querySelector('[data-node="'+moving.id+'"]').focus()
+}
+get('compact-tree').onclick=()=>{
+  arrange(...counts,true)
+  placementChanged()
 }
 function simpleData(errors){
   const {pv,percent}=packages[rank()]
@@ -100,7 +226,17 @@ function simpleData(errors){
   const invited=get('invited')
   if(!errors.length)invited.max=String(left+right)
   const count=Number(invited.value)
-  const levels=amount('levels',errors,small,true)
+  if(left!==counts[0]||right!==counts[1])arrange(left,right)
+  measure(root)
+  const maxDepth=Math.min(...root.children.map(c=>c?.height||0))
+  const levels=amount('levels',errors,maxDepth,true)
+  drawMap(levels)
+  get('placement').textContent='Уровней с покупками с обеих сторон — '+maxDepth+'. Галочкой отмечены учтённые в примере уровни.'
+  get('compact-tree').hidden=Math.max(left,right)<3
+  get('depth').max=maxDepth
+  get('depth').value=levels
+  get('depth').disabled=!maxDepth
+  get('depth-value').textContent=levels+' из '+maxDepth
   get('level-count').textContent=get('levels').getAttribute('aria-invalid')==='true'?'?':'· '+levels
   invited.disabled=left+right===0
   get('invited-value').textContent=count+' из '+(left+right)
@@ -114,7 +250,7 @@ function simpleData(errors){
     : levels?'Закрыто уровней — '+levels+'.':'Бонус за уровни не включён.'
   get('level-note').textContent=exampleLevel
     ? 'Предположим, на каждом уровне по одному покупателю слева и справа. За каждую такую пару компания засчитала один уровень. В своём расчёте укажите только подтверждённые уровни.'
-    : 'Число покупателей само по себе не определяет, сколько уровней вам засчитают.'
+    : 'На схеме учитываются только показанные покупки. Укажите число подтверждённых уровней. После перестановки отметьте их заново.'
   return {values:teamVolumes({left,right,invited:count,levels},rank()),
     summary:'Слева — '+left+', справа — '+right+'. По вашему приглашению — '+count+' из '+(left+right)+'. '+levelInfo}
 }
@@ -234,8 +370,9 @@ get('transfer').onclick=()=>{visited[mode]=true;edited[mode]=false;render()}
 inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited[mode]=true;render()})
 all('#simple input').forEach(el=>el.oninput=()=>{
   // Не переносим закрытый уровень из демонстрации на другую структуру команды.
+  if(el.id==='depth'){get('levels').value=el.value;exampleLevel=false}
   if(el.id==='levels')exampleLevel=false
-  if(el.id==='west'||el.id==='east')clearExampleLevel()
+  if(el.id==='west'||el.id==='east'){exampleLevel=false;get('levels').value=0}
   samples[mode]=0
   render()
 })
@@ -252,6 +389,7 @@ function sample(n){
   samples[mode]=n
   if(daily()){
     const team=dayExamples[n]
+    arrange(team.left,team.right)
     get('west').value=team.left
     get('east').value=team.right
     get('invited').max=team.left+team.right
