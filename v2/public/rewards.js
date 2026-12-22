@@ -10,8 +10,8 @@ const packages = [
 const dayExamples = {
   0: {left:0,right:0,invited:0,levels:0},
   2: {left:1,right:1,invited:2,levels:1},
-  4: {left:2,right:2,invited:2,levels:2},
-  10:{left:5,right:5,invited:2,levels:5}
+  4: {left:2,right:2,invited:4,levels:2},
+  10:{left:5,right:5,invited:10,levels:5}
 }
 function teamVolumes({left,right,invited,levels},rank){
   const pv=packages[rank].pv

@@ -104,7 +104,7 @@ function simpleData(errors){
   get('level-count').textContent=get('levels').getAttribute('aria-invalid')==='true'?'?':'· '+levels
   invited.disabled=left+right===0
   get('invited-value').textContent=count+' из '+(left+right)
-  get('referral').textContent=rank()>=3?'Эти люди уже входят в группы. За их наборы отдельно считаем 5%.':'Бонус за приглашения доступен с пакета «Платина».'
+  get('referral').textContent=rank()>=3?'В примерах вы пригласили всех. Если часть людей пригласили другие партнёры, уменьшите число ползунком. За ваши приглашения считаем 5%.':'Бонус за приглашения доступен с пакета «Платина».'
   drawSide('west',left,pv,left<right)
   drawSide('east',right,pv,right<left)
   get('team-info').textContent=!small?'Для бонуса нужны покупки в обеих группах.':
