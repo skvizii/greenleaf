@@ -1,0 +1,144 @@
+---
+import Symbols from '../Symbols.astro'
+const cities = [
+  "Анапа",
+  "Астана",
+  "Астрахань",
+  "Альметьевск",
+  "Бавлы",
+  "Бакалы",
+  "Белгород",
+  "Белебей",
+  "Бийск",
+  "Владивосток",
+  "Волгоград",
+  "Воронеж",
+  "Высокая гора (Казань)",
+  "Екатеринбург",
+  "Елабуга",
+  "Ижевск",
+  "Иркутск",
+  "Казань",
+  "Каспийск",
+  "Кемерово",
+  "Киров",
+  "Королев",
+  "Краснодар",
+  "Красноярск",
+  "Курган",
+  "Курганинск",
+  "Лангепас",
+  "Магас",
+  "Магнитогорск",
+  "Махачкала",
+  "Мелеуз",
+  "Москва",
+  "Мурманск",
+  "Набережные Челны",
+  "Нефтеюганск",
+  "Нижневартовск",
+  "Новокузнецк",
+  "Новосибирск",
+  "Ноябрьск",
+  "Октябрьский",
+  "Оренбург",
+  "Пенза",
+  "Пермь",
+  "Петропавловск",
+  "Петропавловск-Камчатский",
+  "Рязань",
+  "Санкт-Петербург",
+  "Самара",
+  "Саратов",
+  "Севастополь",
+  "Симферополь",
+  "Сочи",
+  "Старый Оскол",
+  "Стерлитамак",
+  "Сургут",
+  "Тюмень",
+  "Томск",
+  "Ульяновск",
+  "Уфа",
+  "Челябинск",
+  "Чита",
+  "Ханты-Мансийск",
+  "Яблоновский (Адыгея)"
+]
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Сервисные центры Greenleaf</title>
+  <meta name="description" content="Города, в которых расположены сервисные центры Greenleaf."/>
+  <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
+  <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
+</head>
+<body id="top">
+<Symbols/>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><span class="brand-mark"><img src="../m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
+  <div class="actions center-nav"><a class="textlink" href="../">На главную</a><a class="pill" href="../#contacts">Связаться</a></div>
+</div></header>
+<main>
+<section class="grove centers-hero"><div class="wrap block">
+  <div class="eyebrow">Greenleaf</div>
+  <h1>Сервисные<br/><em>центры</em></h1>
+  <p>Найдите свой город в списке сервисных центров. Адрес, график работы и другие детали можно уточнить у Виталия.</p>
+  <a class="textlink" href="../#contacts">Уточнить информацию <svg class="ne"><use href="#arr"/></svg></a>
+</div></section>
+<section class="wrap block centers" aria-labelledby="cities-title">
+  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Городов: {cities.length}</span></div>
+  <div class="city-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+    <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городам" placeholder="Введите название города"/>
+    <button id="clear-city" type="button" class="textlink" hidden>Очистить</button>
+  </div>
+  <ul id="city-list" class="city-list">
+  {cities.map(city=><li data-city={city}><span class="location-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.7 4 9a8 8 0 1 1 16 0c0 5.7-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg></span><span>{city}</span></li>)}
+  </ul>
+  <p id="city-empty" class="empty" hidden>По вашему запросу ничего не найдено. Попробуйте другое название.</p>
+  <noscript>Поиск доступен при включённом JavaScript; полный список показан выше.</noscript>
+</section>
+</main>
+<footer class="wrap"><a href="../">← На главную</a><a href="../marketing/">Маркетинг</a><a href="#top">Наверх ↑</a></footer>
+<script is:inline>
+  const search=document.getElementById('city-search')
+  const clear=document.getElementById('clear-city')
+  const cities=[...document.querySelectorAll('[data-city]')]
+  const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim()
+  function filterCities(){
+    const query=normalize(search.value)
+    let count=0
+    cities.forEach(card=>{
+      card.hidden=!normalize(card.dataset.city).includes(query)
+      if(!card.hidden)count++
+    })
+    document.getElementById('city-count').textContent='Городов: '+count
+    document.getElementById('city-empty').hidden=count!==0
+    clear.hidden=!search.value
+  }
+  search.addEventListener('input',filterCities)
+  clear.addEventListener('click',()=>{search.value='';filterCities();search.focus()})
+</script>
+</body></html>
+<style>
+  .centers-hero .block{padding-block:clamp(48px,7vw,100px)}
+  .centers-hero h1{max-width:12ch;font-size:clamp(3rem,7vw,6.2rem)}
+  .centers-hero p{max-width:45ch;margin:20px 0}
+  .center-nav{justify-content:flex-end;gap:12px}
+  .center-nav .textlink{white-space:nowrap}
+  .centers .heading{align-items:baseline;gap:12px;flex-wrap:wrap}
+  #city-count{color:#456151;font-size:.95rem;font-weight:600}
+  .city-search{display:flex;align-items:center;gap:14px;max-width:650px;border:1px solid var(--line);border-radius:18px;padding:8px 18px;margin-block:24px 32px;background:var(--paper)}
+  .city-search:focus-within{outline:2px solid var(--green);outline-offset:3px}
+  .city-search input{border:0;background:transparent;min-width:0;flex:1;min-height:44px;outline:none}
+  .city-search #clear-city{min-height:44px;font-size:.85rem}
+  .city-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+  .city-list li{display:flex;align-items:center;gap:14px;padding:18px;min-height:80px;border:1px solid var(--line);background:var(--paper);border-radius:20px;font-weight:650;overflow-wrap:anywhere;box-shadow:0 6px 18px #20322108}
+  .location-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;color:var(--green);background:#e5f1d8;border-radius:13px}
+  .empty{padding:24px;background:#eef3e8;border-radius:18px}
+  @media(max-width:600px){.center-nav .pill{min-height:42px;padding-inline:15px}.center-nav{gap:6px}.center-nav .textlink{font-size:.82rem}.city-list{grid-template-columns:1fr}.city-list li{min-height:68px;padding:12px}.city-search{padding-inline:12px;gap:8px}}
+  @media(max-width:370px){.center-nav .textlink{display:none}}
+</style>
