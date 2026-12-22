@@ -193,3 +193,7 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
   #quick-total{color:#e0efb9;text-align:right}
   .inputs :is(input,button,summary,select){scroll-margin-top:80px}
 }
+#level-note{margin-top:14px;font-size:.92rem;line-height:1.5}
+.receipt dt small{display:block;color:#dce9dd;margin:4px 0 0 17px;font-size:.82rem;font-weight:450;line-height:1.4}
+.result-column:has(.formula[open]){position:static}
+@media(max-width:480px){.receipt dt small{margin-left:0}}

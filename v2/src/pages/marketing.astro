@@ -116,10 +116,11 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
           <div class="slider"><label for="invited">Скольких из них пригласили вы?</label><b id="invited-value"></b>
             <input id="invited" type="range" min="0" max="2" value="2"/></div>
           <p id="referral"></p>
+          <p id="level-note"></p>
           <details class="tip" id="level-tip">
             <summary>Закрытые уровни <span id="level-count"></span></summary>
-            <p>Один человек слева и один справа ещё не означают, что уровень закрыт. Введите только подтверждённые уровни для вашего пакета. Если не уверены, оставьте 0.</p>
-            <label class="package">Закрыто за день <span class="amount"><input id="levels" value="0" inputmode="numeric" maxlength="3"/><span>шт.</span></span></label>
+            <p>В видео двое партнёров на одном уровне купили по набору «Платина» — один слева, другой справа. Для своего расчёта укажите, сколько уровней вам засчитали. Если пока не знаете, поставьте 0.</p>
+            <label class="package">Закрыто за день <span class="amount"><input id="levels" value="1" aria-describedby="level-note errors" inputmode="numeric" maxlength="3"/><span>шт.</span></span></label>
             <button data-time="81">Разбор в видео · 1:21</button>
           </details>
         </div>
