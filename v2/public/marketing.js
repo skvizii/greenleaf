@@ -16,21 +16,28 @@ function adaptText(){
 }
 adaptText()
 new ResizeObserver(adaptText).observe(document.documentElement)
-const watch=get('watch')
-video.controls=false
-watch.hidden=false
-video.onerror = () => {get('video-error').hidden = false;watch.hidden=true}
+const videoStatus=get('video-status'), videoError=get('video-error')
+let pendingSeek=null
+const clearStatus=()=>{videoStatus.hidden=true}
+const loading=()=>{if(!video.paused&&!video.ended){videoError.hidden=true;videoStatus.hidden=false}}
+video.addEventListener('waiting',loading)
+video.addEventListener('stalled',loading)
+for(const event of ['playing','pause','ended','canplay'])video.addEventListener(event,clearStatus)
+video.addEventListener('error',()=>{clearStatus();videoError.hidden=false})
+video.addEventListener('loadedmetadata',()=>{
+  if(pendingSeek!==null){video.currentTime=pendingSeek;pendingSeek=null}
+})
 function playLesson(time){
   get('chapters').open = false
-  get('video-error').hidden = true
-  video.controls = true
-  watch.hidden = true
-  if(time!==undefined)video.currentTime=time
-  video.play().catch(e=>{if(e.name!=='AbortError') get('video-error').hidden=false})
+  videoError.hidden = true
+  if(time!==undefined){
+    if(video.readyState>=1)video.currentTime=time
+    else pendingSeek=time
+  }
+  video.play().catch(e=>{if(e.name!=='AbortError'){clearStatus();videoError.hidden=false}})
   video.focus({preventScroll:true})
   if(time!==undefined)video.scrollIntoView({block:'center'})
 }
-watch.onclick=()=>playLesson()
 for(const button of document.querySelectorAll('[data-time]')){
   button.onclick = () => playLesson(Number(button.dataset.time))
 }

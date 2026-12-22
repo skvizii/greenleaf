@@ -50,18 +50,21 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
     </div>
     <div class="lesson">
       <div class="player">
-      <video id="lesson" aria-label="Виталий Бугров о маркетинг-плане Greenleaf" controls playsinline preload="none" width="540" height="304" poster="../partner/cover.jpg" src="../partner/marketing.mp4"></video>
-      <button id="watch" type="button" aria-label="Смотреть видео о маркетинге Greenleaf" hidden>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4L20 12 7 20Z"/></svg>Смотреть видео</span>
-      </button></div>
+      <video id="lesson" aria-label="Виталий Бугров о маркетинг-плане Greenleaf" controls playsinline preload="metadata" width="540" height="304" poster="../partner/cover.jpg">
+        <source src="../partner/marketing.webm" type='video/webm; codecs="vp9, opus"'/>
+        <source src="../partner/marketing.mp4" type="video/mp4"/>
+        <a href="../partner/marketing.mp4">Открыть видео MP4</a>
+      </video></div>
       <div class="lesson-tools">
         <details id="chapters">
           <summary>Главы видео <span>10:20</span></summary>
           <div>{chapters.map(([time,name])=><button type="button" data-time={time}><span>{stamp(time)}</span>{name}</button>)}</div>
         </details>
+        <a href="../partner/marketing.mp4" rel="noopener" target="_blank">MP4 <svg class="ne"><use href="#arr"/></svg></a>
         <a href="../partner/original.mp4" rel="noopener" target="_blank">Оригинал <svg class="ne"><use href="#arr"/></svg></a>
       </div>
-      <p id="video-error" hidden>Не удалось запустить видео. Откройте оригинал по ссылке выше.</p>
+      <p id="video-status" role="status" hidden>Загружается видео…</p>
+      <p id="video-error" role="status" hidden>Не удалось воспроизвести видео. Попробуйте открыть MP4 или оригинал по ссылкам выше.</p>
     </div>
   </div>
 </section>
