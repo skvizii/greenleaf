@@ -35,13 +35,12 @@ const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,6
 <body id="top">
 <Symbols/>
 <a class="skip" href="#catalog">К продукции</a>
-<header><div class="wrap bar with-centers">
+<header><div class="wrap bar">
 <a class="brand" href="#top"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
 <nav id="menu">{Object.entries(sections).map(([id,t])=><a href={id==='marketing'?'./marketing/':'#'+id}>{t}</a>)}</nav>
 <div class="tools"><button class="search" aria-label="Поиск по каталогу" data-cat="-1"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
 <button class="pill" data-chat>Связаться <svg class="ne"><use href="#arr"/></svg></button>
 <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
-<a class="centers-cta" href="./centers/"><svg class="centers-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14.7 4 9a8 8 0 1 1 16 0c0 5.7-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>Сервисные центры</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
 </div></header>
 <main>
 <section class="hero">
@@ -113,14 +112,14 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
       <li><b>5</b><span>кусков питательного мыла Greenleaf с молоком горной козы</span></li>
     </ul>
     <div class="actions"><button class="pill" data-chat>Уточнить наличие <svg class="ne"><use href="#arr"/></svg></button>
-    <a class="textlink" href="./marketing/#calculator">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
+    <a class="textlink" href="./marketing/?kit=health#calculator">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
   </div>
   <a class="health-photo" href="./partner/health.jpg" target="_blank" rel="noopener">
     <div><img src="./partner/health.jpg" width="1024" height="1280" loading="lazy" alt="Масло криля Nilrich, зубная паста CARICH и мыло Greenleaf"/></div>
     <span>Открыть листовку целиком <svg class="ne"><use href="#arr"/></svg></span>
   </a>
 </section>
-<div class="grove grove-sets"><section class="wrap block" id="sets"><div class="eyebrow">Платина · 28 900 ₽ · 275 PV</div><div class="heading"><h2>Стартовые наборы «Платина»</h2><button class="textlink" data-compare>Сравнить состав <svg><use href="#arr"/></svg></button></div>
+<div class="grove grove-sets"><section class="wrap block" id="sets"><div class="eyebrow">Платина · 28 900 ₽ · 275 PV</div><div class="heading"><h2>Подарочные наборы</h2><button class="textlink" data-compare>Сравнить состав <svg><use href="#arr"/></svg></button></div>
 <p class="kit-intro">В стартовый пакет входит один набор на выбор. Каждый даёт 275 PV, как и набор «Здоровье» с маслом криля за 35 000 ₽.</p>
 <div class="sets">{names.map((n,i)=><button data-kit={i}><img src={'./m/p'+(45+i)+'.png'} loading="lazy" alt=""/><b>{n}</b><span>Состав набора <svg><use href="#arr"/></svg></span></button>)}</div><a class="textlink kit-calc" href="./marketing/#calculator">Рассчитать бонусы для «Платины» <svg><use href="#arr"/></svg></a></section></div>
 <section class="wrap block split" id="faq"><h2>Частые вопросы</h2><div>{qa.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>

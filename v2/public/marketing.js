@@ -16,28 +16,21 @@ function adaptText(){
 }
 adaptText()
 new ResizeObserver(adaptText).observe(document.documentElement)
-const videoStatus=get('video-status'), videoError=get('video-error')
-let pendingSeek=null
-const clearStatus=()=>{videoStatus.hidden=true}
-const loading=()=>{if(!video.paused&&!video.ended){videoError.hidden=true;videoStatus.hidden=false}}
-video.addEventListener('waiting',loading)
-video.addEventListener('stalled',loading)
-for(const event of ['playing','pause','ended','canplay'])video.addEventListener(event,clearStatus)
-video.addEventListener('error',()=>{clearStatus();videoError.hidden=false})
-video.addEventListener('loadedmetadata',()=>{
-  if(pendingSeek!==null){video.currentTime=pendingSeek;pendingSeek=null}
-})
+const watch=get('watch')
+video.controls=false
+watch.hidden=false
+video.onerror = () => {get('video-error').hidden = false;watch.hidden=true}
 function playLesson(time){
   get('chapters').open = false
-  videoError.hidden = true
-  if(time!==undefined){
-    if(video.readyState>=1)video.currentTime=time
-    else pendingSeek=time
-  }
-  video.play().catch(e=>{if(e.name!=='AbortError'){clearStatus();videoError.hidden=false}})
+  get('video-error').hidden = true
+  video.controls = true
+  watch.hidden = true
+  if(time!==undefined)video.currentTime=time
+  video.play().catch(e=>{if(e.name!=='AbortError') get('video-error').hidden=false})
   video.focus({preventScroll:true})
   if(time!==undefined)video.scrollIntoView({block:'center'})
 }
+watch.onclick=()=>playLesson()
 for(const button of document.querySelectorAll('[data-time]')){
   button.onclick = () => playLesson(Number(button.dataset.time))
 }
@@ -55,6 +48,7 @@ const all=selector=>[...document.querySelectorAll(selector)]
 const inputs=all('[data-field]')
 const samples={daily:2,monthly:2}
 let exampleLevel=false
+let kit=new URLSearchParams(location.search).get('kit')==='health'?'health':'base'
 const visited={daily:true,monthly:false}
 const edited={daily:false,monthly:false}
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
@@ -275,9 +269,19 @@ function populate(values){
     get(id).value=values[id]||''
   }
 }
+function platinumChoice(){
+  if(rank()!==3)return ''
+  if(kit==='health')return 'Набор «Здоровье» с маслом криля за 35 000 ₽.'
+  const gift=get('gift')
+  return 'Стартовый набор за 28 900 ₽'+(gift.value?' — '+gift.selectedOptions[0].textContent:'')+'.'
+}
 function render(){
   const upper=rank()>=3
   const {pv,percent}=packages[rank()]
+  get('platinum').hidden=rank()!==3
+  get('base-pack').hidden=kit!=='base'
+  get('health-pack').hidden=kit!=='health'
+  all('[data-kit-price]').forEach(b=>pressed(b,b.dataset.kitPrice===kit))
   all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode))
   all('[data-view]').forEach(b=>pressed(b,(b.dataset.view==='simple')===simple))
   all('[data-sample]').forEach(b=>pressed(b,Number(b.dataset.sample)===samples[mode]))
@@ -354,12 +358,14 @@ function render(){
   }
   draft=['Виталий, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
     'Мой пакет — '+get('tier').selectedOptions[0].textContent+'.',get('period-title').textContent+' — '+cash(total)+'.',
-    simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
+    platinumChoice(),simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
     'Подходят ли мне эти бонусы?'].filter(Boolean).join('\n')
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()})
 all('[data-view]').forEach(b=>b.onclick=()=>{simple=b.dataset.view==='simple';render()})
 get('tier').onchange=render
+get('gift').onchange=render
+all('[data-kit-price]').forEach(b=>b.onclick=()=>{kit=b.dataset.kitPrice;render()})
 get('transfer').onclick=()=>{visited[mode]=true;edited[mode]=false;render()}
 inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited[mode]=true;render()})
 all('#simple input').forEach(el=>el.oninput=()=>{
