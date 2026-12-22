@@ -27,6 +27,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   <meta property="og:image" content="../partner/cover.jpg"/>
   <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
   <link rel="stylesheet" href="../marketing.css"/>
+  <script is:inline defer src="../rewards.js"></script>
   <script is:inline defer src="../marketing.js"></script>
 </head>
 <body id="top">
@@ -67,6 +68,12 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
 <section class="wrap block" id="calculator" aria-labelledby="calc-title">
   <div class="heading">
     <h2 id="calc-title">Калькулятор доходов</h2>
+  </div>
+  <div class="calc-tabs">
+    <div class="period" role="group" aria-label="Сложность расчёта">
+      <button data-view="simple" aria-pressed="true">Для новичка</button>
+      <button data-view="expert" aria-pressed="false">Для партнёра</button>
+    </div>
     <div class="period" role="group" aria-label="Вид расчёта">
       <button type="button" data-mode="daily" aria-pressed="true">За день</button>
       <button type="button" data-mode="monthly" aria-pressed="false">За месяц</button>
@@ -75,28 +82,94 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   <noscript>Для расчёта включите JavaScript в браузере.</noscript>
   <div class="calculation">
     <div class="inputs">
+      <a id="quick-result" href="#breakdown"><span>К расчёту ↓</span><b id="quick-total"></b></a>
+      <div id="examples">
+        <h3 id="question">Сколько человек купили набор?</h3>
+        <div class="scenarios" role="group" aria-labelledby="question">
+          {[2,4,10,0].map(n=><button data-sample={n} aria-pressed={n===2?'true':'false'}>{n ? n+(n===10?' человек':' человека'):'Свой вариант'}</button>)}
+        </div>
+      </div>
       <label class="package">Ваш пакет
         <select id="tier">
           {['Бронза · 55 PV','Серебро · 110 PV','Золото · 165 PV','Платина · 275 PV','Бриллиант · 825 PV','Корона · 1 650 PV'].map((name,i)=><option value={i} selected={i===3}>{name}</option>)}
         </select>
       </label>
       <p id="mode-help"></p>
+      <div id="simple">
+        <div id="day">
+          <div class="tree">
+            <span class="root-node">Вы</span>
+            <div class="branches">
+              {['west','east'].map((id,i)=><div class="branch" id={id+'-box'}>
+                <label for={id}>{i?'Справа':'Слева'}</label>
+                <div class="people" id={id+'-people'} aria-hidden="true"></div>
+                <div class="counter">
+                  <button data-step="-1" aria-controls={id} aria-label={'Уменьшить число людей '+(i?'справа':'слева')}>−</button>
+                  <input id={id} type="number" value="1" min="0" max="100" inputmode="numeric"/>
+                  <button data-step="1" aria-controls={id} aria-label={'Увеличить число людей '+(i?'справа':'слева')}>+</button>
+                </div>
+                <span id={id+'-pv'}></span>
+              </div>)}
+            </div>
+            <p id="team-info"></p>
+          </div>
+          <div class="slider"><label for="invited">Скольких из них пригласили вы?</label><b id="invited-value"></b>
+            <input id="invited" type="range" min="0" max="2" value="2"/></div>
+          <p id="referral"></p>
+          <details class="tip" id="level-tip">
+            <summary>Закрытые уровни <span id="level-count"></span></summary>
+            <p>Один человек слева и один справа ещё не означают, что уровень закрыт. Введите только подтверждённые уровни для вашего пакета. Если не уверены, оставьте 0.</p>
+            <label class="package">Закрыто за день <span class="amount"><input id="levels" value="0" inputmode="numeric" maxlength="3"/><span>шт.</span></span></label>
+            <button data-time="81">Разбор в видео · 1:21</button>
+          </details>
+        </div>
+        <div id="month" hidden>
+          <div class="slider"><label for="buyers">Сколько человек купили снова?</label><b id="buyers-value"></b>
+            <input id="buyers" type="range" min="0" max="100" value="2"/></div>
+          <div class="figures">
+            <label>В среднем на человека<span class="amount"><input id="average" value="30" inputmode="decimal" maxlength="6"/><span>PV</span></span></label>
+            <label>Ваши покупки<span class="amount"><input id="self" value="30" inputmode="decimal" maxlength="12"/><span>PV</span></span></label>
+          </div>
+          <label class="active-check"><input id="active" type="checkbox" checked/>Моих покупок достаточно для бонуса за команду</label>
+          <p id="eligibility"></p>
+        </div>
+      </div>
+      <div id="expert" hidden>
       <div class="figures">
       {fields.map(([id,label,unit],i)=><label data-field={id} hidden={i>=6}>
         <span>{label}</span>
         <span class="amount"><input id={id} inputmode={id==='pairs'?'numeric':'decimal'} maxlength="12" autocomplete="off" placeholder="0" aria-describedby="errors"/><span>{unit}</span></span>
       </label>)}
       </div>
+      <button id="transfer" class="textlink" hidden>Заменить числа данными из простого расчёта</button>
+      </div>
+      <details class="tip">
+        <summary id="hint">Что такое баллы и группы?</summary>
+        <p>PV — баллы за товары. Например, набор «Здоровье» стоит 35 000 ₽ и даёт 275 PV. Бонусы зависят от баллов.</p>
+        <div id="day-help">
+          <p>У вас две группы партнёров. Посмотрите, куда попал каждый новый покупатель. Если все в одной группе, командный бонус равен нулю.</p>
+          <button data-time="61">Как устроены группы · 1:01</button>
+          <button data-time="109">Как считать в рублях · 1:49</button>
+        </div>
+        <div id="month-help" hidden>
+          <p>Первый уровень — ваши партнёры, второй — их партнёры. Учитывайте только те покупки, которые подходят для бонуса по вашему рангу.</p>
+          <button data-time="269">Покупки команды · 4:29</button>
+          <button data-time="303">Свои покупки · 5:03</button>
+        </div>
+      </details>
       <p role="alert" id="errors"></p>
-      <div class="actions"><button type="button" class="textlink" id="example">Подставить пример</button><button type="button" id="reset">Сбросить</button></div>
+      <div class="actions"><button type="button" class="textlink" id="example" hidden>Подставить пример</button><button type="button" id="reset">Сбросить</button></div>
     </div>
     <div class="result-column">
-      <section class="receipt" aria-labelledby="period-title">
+      <section id="breakdown" class="receipt" aria-labelledby="period-title">
         <h3 id="period-title">Бонусы за день</h3>
         <output id="total" aria-live="polite">0 ₽</output>
+        <div class="breakdown" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p id="scenario"></p>
         <dl id="items"></dl>
         <p id="limits"></p>
         <p class="notice">Это пример расчёта по видео. Доход не гарантирован. Расходы и налоги не учтены.</p>
+        <button id="discuss">Обсудить мой расчёт с Виталием <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></button>
       </section>
       <details class="formula"><summary>Как получилась сумма</summary><div id="math"></div></details>
     </div>
@@ -114,5 +187,17 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   </div>
 </section>
 </main>
+<dialog id="draft" aria-labelledby="draft-title">
+  <div class="dhead"><h2 id="draft-title">Обсудить расчёт</h2><button id="close-draft" aria-label="Закрыть">×</button></div>
+  <label for="message">Сообщение для Виталия</label>
+  <textarea id="message" rows="8" maxlength="1200"></textarea>
+  <p>Текст можно изменить. Он передаётся в выбранный мессенджер при открытии ссылки. Отправляете сообщение вы сами.</p>
+  <div class="actions">
+    <a class="pill" id="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <a class="pill" id="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button id="copy" class="textlink">Скопировать</button>
+  </div>
+  <p role="status" id="copy-result"></p>
+</dialog>
 <footer class="wrap"><a href="../">← На главную</a><a href="../#health">Стартовый набор «Здоровье»</a><a href="#top">Наверх ↑</a></footer>
 </body></html>
