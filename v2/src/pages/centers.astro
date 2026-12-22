@@ -1,77 +1,27 @@
 ---
 import Symbols from '../Symbols.astro'
-const cities = [
-  "Анапа",
-  "Астана",
-  "Астрахань",
-  "Альметьевск",
-  "Бавлы",
-  "Бакалы",
-  "Белгород",
-  "Белебей",
-  "Бийск",
-  "Владивосток",
-  "Волгоград",
-  "Воронеж",
-  "Высокая гора (Казань)",
-  "Екатеринбург",
-  "Елабуга",
-  "Ижевск",
-  "Иркутск",
-  "Казань",
-  "Каспийск",
-  "Кемерово",
-  "Киров",
-  "Королев",
-  "Краснодар",
-  "Красноярск",
-  "Курган",
-  "Курганинск",
-  "Лангепас",
-  "Магас",
-  "Магнитогорск",
-  "Махачкала",
-  "Мелеуз",
-  "Москва",
-  "Мурманск",
-  "Набережные Челны",
-  "Нефтеюганск",
-  "Нижневартовск",
-  "Новокузнецк",
-  "Новосибирск",
-  "Ноябрьск",
-  "Октябрьский",
-  "Оренбург",
-  "Пенза",
-  "Пермь",
-  "Петропавловск",
-  "Петропавловск-Камчатский",
-  "Рязань",
-  "Санкт-Петербург",
-  "Самара",
-  "Саратов",
-  "Севастополь",
-  "Симферополь",
-  "Сочи",
-  "Старый Оскол",
-  "Стерлитамак",
-  "Сургут",
-  "Тюмень",
-  "Томск",
-  "Ульяновск",
-  "Уфа",
-  "Челябинск",
-  "Чита",
-  "Ханты-Мансийск",
-  "Яблоновский (Адыгея)"
-]
+import entries from '../centers.json'
+const directory = new Map<string,typeof entries>()
+for(const entry of entries){
+  if(!directory.has(entry.city))directory.set(entry.city,[])
+  directory.get(entry.city)!.push(entry)
+}
+const previous=['Астана','Белебей','Высокая гора (Казань)','Киров','Лангепас','Нефтеюганск','Петропавловск']
+for(const city of previous)directory.set(city,[])
+const cities=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'ru'))
+function dial(raw:string){
+  const digits=raw.replace(/\D/g,'')
+  if(digits.length===11 && /^[78]/.test(digits))return '+7'+digits.slice(1)
+  return !raw.startsWith('+7') && raw.startsWith('+') && digits.length>=10 && digits.length<=15?'+'+digits:''
+}
+const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
 ---
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Сервисные центры Greenleaf</title>
-  <meta name="description" content="Города, в которых расположены сервисные центры Greenleaf."/>
+  <meta name="description" content="Адреса, телефоны и часы работы сервисных центров Greenleaf."/>
   <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
   <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
 </head>
@@ -85,43 +35,38 @@ const cities = [
 <section class="grove centers-hero"><div class="wrap block">
   <div class="eyebrow">Greenleaf</div>
   <h1>Сервисные<br/><em>центры</em></h1>
-  <p>Найдите свой город в списке сервисных центров. Адрес, график работы и другие детали можно уточнить у Виталия.</p>
-  <a class="textlink" href="../#contacts">Уточнить информацию <svg class="ne"><use href="#arr"/></svg></a>
+  <p>Выберите город, чтобы посмотреть адреса, телефоны и часы работы. Перед поездкой уточните график в центре.</p>
+  <a class="textlink" href="https://greenleaffamilyrussia.ru/greenleafservicecentersrussia" target="_blank" rel="noopener noreferrer">Исходный справочник <svg class="ne"><use href="#arr"/></svg></a>
 </div></section>
 <section class="wrap block centers" aria-labelledby="cities-title">
-  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Городов: {cities.length}</span></div>
+  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Разделов: {cities.length}</span></div>
   <div class="city-search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-    <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городам" placeholder="Введите название города"/>
+    <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городу или номеру центра" placeholder="Город или номер СЦ"/>
     <button id="clear-city" type="button" class="textlink" hidden>Очистить</button>
   </div>
   <ul id="city-list" class="city-list">
-  {cities.map(city=><li data-city={city}><span class="location-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22S4 14.7 4 9a8 8 0 1 1 16 0c0 5.7-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg></span><span>{city}</span></li>)}
+  {cities.map(city=>{
+    const list=directory.get(city)!
+    return <li data-city={city}><details class="city">
+      <summary><span>{city}</span>{list.length>0&&<b aria-label={'Центров — '+list.length}>{list.length}</b>}</summary>
+      {!list.length&&<article><p>В исходном справочнике нет контактов для этого города.</p><a href="../#contacts">Уточнить у Виталия</a></article>}
+      {list.map(({code,contact,address,order})=><article data-code={code}>
+        <h3>СЦ {code}</h3>
+        <p>{splitContact(contact).map(part=>dial(part)?<a href={'tel:'+dial(part)}>{part}</a>:part)}</p>
+        {!/\d/.test(contact)&&<p>Телефон не указан</p>}
+        <p>{address||'Адрес и часы работы не указаны'}</p>
+        {order&&<a href={order} target="_blank" rel="noopener noreferrer">Заказать онлайн ↗</a>}
+      </article>)}
+    </details></li>
+  })}
   </ul>
-  <p id="city-empty" class="empty" hidden>По вашему запросу ничего не найдено. Попробуйте другое название.</p>
+  <p id="city-empty" class="empty" hidden>По вашему запросу ничего не найдено. Попробуйте другой город или номер центра.</p>
   <noscript>Поиск доступен при включённом JavaScript; полный список показан выше.</noscript>
 </section>
 </main>
 <footer class="wrap"><a href="../">← На главную</a><a href="../marketing/">Маркетинг</a><a href="#top">Наверх ↑</a></footer>
-<script is:inline>
-  const search=document.getElementById('city-search')
-  const clear=document.getElementById('clear-city')
-  const cities=[...document.querySelectorAll('[data-city]')]
-  const normalize=s=>s.toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/[-–—]/g,' ').replace(/\s+/g,' ').trim()
-  function filterCities(){
-    const query=normalize(search.value)
-    let count=0
-    cities.forEach(card=>{
-      card.hidden=!normalize(card.dataset.city).includes(query)
-      if(!card.hidden)count++
-    })
-    document.getElementById('city-count').textContent='Городов: '+count
-    document.getElementById('city-empty').hidden=count!==0
-    clear.hidden=!search.value
-  }
-  search.addEventListener('input',filterCities)
-  clear.addEventListener('click',()=>{search.value='';filterCities();search.focus()})
-</script>
+<script is:inline src="../centers.js"></script>
 </body></html>
 <style>
   .centers-hero .block{padding-block:clamp(48px,7vw,100px)}
@@ -136,9 +81,18 @@ const cities = [
   .city-search input{border:0;background:transparent;min-width:0;flex:1;min-height:44px;outline:none}
   .city-search #clear-city{min-height:44px;font-size:.85rem}
   .city-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
-  .city-list li{display:flex;align-items:center;gap:14px;padding:18px;min-height:80px;border:1px solid var(--line);background:var(--paper);border-radius:20px;font-weight:650;overflow-wrap:anywhere;box-shadow:0 6px 18px #20322108}
-  .location-mark{display:grid;place-items:center;flex:none;width:42px;height:42px;color:var(--green);background:#e5f1d8;border-radius:13px}
+  .city-list{align-items:start}
+  .city-list li{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow-wrap:anywhere;min-width:0}
+  .city{border:0}
+  .city[open]{background:#f2f6ec;border-radius:18px}
+  .city summary{padding:16px;min-height:70px;gap:10px}
+  .city summary b{margin-left:auto;background:#dcebcf;border-radius:24px;padding:3px 10px;font-size:.86rem}
+  .city article{margin:0 16px;padding:16px 0;border-top:1px solid var(--line)}
+  .city h3{font-size:1rem}
+  .city p{white-space:pre-line;font-size:.95rem;margin-top:8px}
+  .city article a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:5px 0;font-weight:650}
+  .city summary:focus-visible{outline-offset:-4px;border-radius:16px}
   .empty{padding:24px;background:#eef3e8;border-radius:18px}
-  @media(max-width:600px){.center-nav .pill{min-height:42px;padding-inline:15px}.center-nav{gap:6px}.center-nav .textlink{font-size:.82rem}.city-list{grid-template-columns:1fr}.city-list li{min-height:68px;padding:12px}.city-search{padding-inline:12px;gap:8px}}
+  @media(max-width:600px){.center-nav .pill{min-height:42px;padding-inline:15px}.center-nav{gap:6px}.center-nav .textlink{font-size:.82rem}.city-list{grid-template-columns:1fr}.city summary{min-height:60px}.city-search{padding-inline:12px;gap:8px}}
   @media(max-width:370px){.center-nav .textlink{display:none}}
 </style>
