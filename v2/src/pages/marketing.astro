@@ -33,11 +33,12 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
 <body id="top">
 <Symbols/>
 <a class="skip" href="#calculator">К калькулятору</a>
-<header><div class="wrap bar">
+<header><div class="wrap bar with-centers">
   <a class="brand" href="../"><span class="brand-mark"><img src="../m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
   <nav id="menu"><a href="../#catalog">Продукция</a><a href="../#about">О компании</a><a href="../#partner">Партнёрство</a><a aria-current="page" href="#top">Маркетинг</a><a href="../#faq">Вопросы</a><a href="../#contacts">Контакты</a></nav>
   <div class="tools"><a class="pill" href="../#contacts">Связаться <svg class="ne"><use href="#arr"/></svg></a>
   <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button></div>
+<a class="centers-cta" href="../centers/"><svg class="centers-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14.7 4 9a8 8 0 1 1 16 0c0 5.7-8 13-8 13Z"/><circle cx="12" cy="9" r="2.7"/></svg><span>Сервисные центры</span><svg aria-hidden="true"><use href="#arr"/></svg></a>
 </div></header>
 <main>
 <section class="grove plan">
@@ -46,7 +47,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
       <div class="eyebrow">Партнёрская программа</div>
       <h1>Маркетинг<br/><em>Greenleaf</em></h1>
       <p>Виталий Бугров объясняет, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
-      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a><a class="pill light" href="../centers/">Сервисные центры</a></div>
+      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
     </div>
     <div class="lesson">
       <div class="player">
