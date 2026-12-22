@@ -10,8 +10,8 @@ const packages = [
 const dayExamples = {
   0: {left:0,right:0,invited:0,levels:0},
   2: {left:1,right:1,invited:2,levels:1},
-  4: {left:2,right:2,invited:2,levels:0},
-  10:{left:5,right:5,invited:2,levels:0}
+  4: {left:2,right:2,invited:2,levels:2},
+  10:{left:5,right:5,invited:2,levels:5}
 }
 function teamVolumes({left,right,invited,levels},rank){
   const pv=packages[rank].pv
@@ -29,7 +29,7 @@ function calculateRewards(mode,rank,values) {
   const upper=rank>=3
   const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:4})
   const lines=[],notes=[],limits=[]
-  function add(label,cents,formula,detail=''){lines.push({label,cents,formula,detail})}
+  function add(label,cents,formula,detail='',kind=''){lines.push({label,cents,formula,detail,kind})}
   // Входные объёмы с точностью до сотых. Округление до копейки один раз за бонус.
   const units=n=>Math.round(n*100)
   if(mode==='daily'){
@@ -48,7 +48,7 @@ function calculateRewards(mode,rank,values) {
       'За уровни доступно '+fmt(available/100)+' из 13 200 у. е. в этом месяце.')
     add('За команду · '+percent+'%',dailyCents(Math.min(team,cap*10000)),fmt(small)+' PV × '+percent+'%'+(team>cap*10000?' (лимит '+fmt(cap)+' у. е.)':'')+' × 66,50 ₽',(left===right?'Одна группа — ':'Меньшая группа — ')+fmt(small)+' PV')
     if(upper)add('За приглашения · 5%',dailyCents(units(direct)*5),fmt(direct)+' PV × 5% × 66,50 ₽','Объём наборов — '+fmt(direct)+' PV')
-    add(pairs===1?'За закрытый уровень':'За закрытые уровни',dailyCents(Math.min(matched,available)*100),fmt(pairs)+' × '+level+' у. е.'+(matched>available?' (осталось '+fmt(available/100)+' у. е.)':'')+' × 66,50 ₽',fmt(Math.min(matched,available)/100)+' у. е. × 66,50 ₽'+(matched>available?' с учётом лимита':''))
+    add(pairs===1?'За закрытый уровень':'За закрытые уровни',dailyCents(Math.min(matched,available)*100),fmt(pairs)+' × '+level+' у. е.'+(matched>available?' (осталось '+fmt(available/100)+' у. е.)':'')+' × 66,50 ₽',(matched>available?fmt(available/100):((pairs===1?'':fmt(pairs)+' × ')+level))+' у. е. × 66,50 ₽'+(matched>available?' с учётом лимита':''),'levels')
     add('За купоны · 2%',dailyCents(units(coupon)*2),fmt(coupon)+' у. е. × 2% × 66,50 ₽')
   }else{
     const {personal=0,binary=0,first=0,second=0,third=0,fourth=0}=values

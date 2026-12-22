@@ -48,6 +48,7 @@ const all=selector=>[...document.querySelectorAll(selector)]
 const inputs=all('[data-field]')
 const samples={daily:2,monthly:2}
 let exampleLevel=false
+let kit=new URLSearchParams(location.search).get('kit')==='health'?'health':'base'
 const visited={daily:true,monthly:false}
 const edited={daily:false,monthly:false}
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
@@ -108,9 +109,11 @@ function simpleData(errors){
   drawSide('east',right,pv,right<left)
   get('team-info').textContent=!small?'Для бонуса нужны покупки в обеих группах.':
     (left===right?'Группы равны. Берём одну из них.':'Меньше баллов '+(left<right?'слева.':'справа.'))+' Считаем '+percent+'% от '+fmt(small*pv)+' PV.'
-  const levelInfo=levels===1?'Учтён один закрытый уровень.':levels?'Закрыто уровней — '+levels+'.':'Бонус за уровни не включён.'
-  get('level-note').textContent=levels===1 && exampleLevel
-    ? 'В примере один покупатель слева и один справа находятся на одном уровне. Предположим, что за него начислили бонус.'
+  const levelInfo=exampleLevel
+    ? 'В примере '+(levels===1?'закрыт 1 уровень.':levels<5?'закрыты '+levels+' уровня.':'закрыто '+levels+' уровней.')
+    : levels?'Закрыто уровней — '+levels+'.':'Бонус за уровни не включён.'
+  get('level-note').textContent=exampleLevel
+    ? 'Предположим, на каждом уровне по одному покупателю слева и справа. За каждую такую пару компания засчитала один уровень. В своём расчёте укажите только подтверждённые уровни.'
     : 'Число покупателей само по себе не определяет, сколько уровней вам засчитают.'
   return {values:teamVolumes({left,right,invited:count,levels},rank()),
     summary:'Слева — '+left+', справа — '+right+'. По вашему приглашению — '+count+' из '+(left+right)+'. '+levelInfo}
@@ -130,9 +133,19 @@ function populate(values){
     get(id).value=values[id]||''
   }
 }
+function platinumChoice(){
+  if(rank()!==3)return ''
+  if(kit==='health')return 'Набор «Здоровье» с маслом криля за 35 000 ₽.'
+  const gift=get('gift')
+  return 'Стартовый набор за 28 900 ₽'+(gift.value?' — '+gift.selectedOptions[0].textContent:'')+'.'
+}
 function render(){
   const upper=rank()>=3
   const {pv,percent}=packages[rank()]
+  get('platinum').hidden=rank()!==3
+  get('base-pack').hidden=kit!=='base'
+  get('health-pack').hidden=kit!=='health'
+  all('[data-kit-price]').forEach(b=>pressed(b,b.dataset.kitPrice===kit))
   all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode))
   all('[data-view]').forEach(b=>pressed(b,(b.dataset.view==='simple')===simple))
   all('[data-sample]').forEach(b=>pressed(b,Number(b.dataset.sample)===samples[mode]))
@@ -143,9 +156,9 @@ function render(){
   get('month-help').hidden=get('month').hidden=daily()
   get('question').textContent=daily()?'Сколько человек купили набор за день?':'Сколько человек купили снова за месяц?'
   get('hint').textContent=daily()?'Что такое баллы и группы?':'Что такое баллы и уровни?'
-  get('period-title').textContent=daily()?'Бонусы за день':'Бонусы за покупки за месяц'
+  get('period-title').textContent=daily()?(simple&&exampleLevel?'Пример бонусов за день':'Бонусы за день'):'Бонусы за покупки за месяц'
   get('mode-help').textContent=simple
-    ? daily()?'В этом примере все выбрали такой же пакет, как вы. За каждый набор — '+fmt(pv)+' баллов (PV). Для разных пакетов выберите «Для партнёра».'
+    ? daily()?'В примере каждый покупатель выбрал пакет на '+fmt(pv)+' баллов (PV). Для разных объёмов выберите «Для партнёра».'
       :'Считаем свои покупки и повторные покупки команды на первых пяти уровнях. Для остальных бонусов выберите «Для партнёра».'
     : daily()?'Укажите баллы новых наборов за день. Командный бонус — '+percent+'% от меньшей группы. '+(upper?'В личных приглашениях укажите баллы за наборы тех, кого пригласили сами.':'Бонус за приглашения доступен с «Платины».')
       :'Введите только баллы, которые компания засчитала за месяц с учётом вашей активности. Распределите повторные покупки по уровням.'
@@ -167,6 +180,7 @@ function render(){
   get('items').replaceChildren()
   get('math').replaceChildren()
   get('limits').textContent=''
+  get('without-levels').hidden=true
   get('scenario').textContent=errors.length?'':simple?summary:
     edited[mode]&&visited[mode]?'Расчёт по вашим данным в режиме партнёра.':''
   get('discuss').disabled=!!errors.length
@@ -174,8 +188,14 @@ function render(){
   document.querySelector('.breakdown').hidden=!!errors.length
   if(errors.length){get('quick-total').textContent=get('total').textContent='—';return}
   const {total,lines,notes,limits}=calculateRewards(mode,rank(),values)
+  const levelBonus=lines.find(line=>line.kind==='levels')
+  if(levelBonus?.cents){
+    get('without-levels').hidden=false
+    get('without-levels').textContent='Без бонуса за уровни — '+cash(total-levelBonus.cents)+'.'
+  }
   const shown=lines.filter(l=>!simple||l.cents||l.label.startsWith('За команду')||l.label.startsWith('За свои')||l.label.startsWith('За повторные'))
   const explain=text=>{const p=document.createElement('p');p.textContent=text;get('math').append(p)}
+  if(simple&&daily()&&exampleLevel)explain('В этом примере на каждом уровне по одному новому покупателю слева и справа. При другом расположении людей число закрытых уровней может отличаться.')
   if(simple&&daily()&&values.pairs)explain('За один закрытый уровень по вашему пакету — '+packages[rank()].level+' у. е. Если уровень не засчитали, укажите 0 в поле «Закрыто за день».')
   if(simple)explain(daily()?'Умножаем число покупателей в каждой группе на '+fmt(pv)+' PV. Предполагаем, что в этом месяце за уровни ещё ничего не начислили. Купоны не учитываем.':'В примере считаем только свои покупки и подходящие повторные покупки по ставке 4%.')
   notes.forEach(explain)
@@ -202,12 +222,14 @@ function render(){
   }
   draft=['Виталий, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
     'Мой пакет — '+get('tier').selectedOptions[0].textContent+'.',get('period-title').textContent+' — '+cash(total)+'.',
-    simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
+    platinumChoice(),simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
     'Подходят ли мне эти бонусы?'].filter(Boolean).join('\n')
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()})
 all('[data-view]').forEach(b=>b.onclick=()=>{simple=b.dataset.view==='simple';render()})
 get('tier').onchange=render
+get('gift').onchange=render
+all('[data-kit-price]').forEach(b=>b.onclick=()=>{kit=b.dataset.kitPrice;render()})
 get('transfer').onclick=()=>{visited[mode]=true;edited[mode]=false;render()}
 inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited[mode]=true;render()})
 all('#simple input').forEach(el=>el.oninput=()=>{

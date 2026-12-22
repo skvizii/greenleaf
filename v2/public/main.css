@@ -257,3 +257,10 @@ footer .brand-mark svg{top:-22%}
   .health-cost span{padding-left:9px}
   .health-photo div{border-radius:14px}
 }
+
+#sets .heading{margin-bottom:14px}
+.kit-intro{max-width:70ch;margin:0 0 24px}
+.kit-calc,#partner .steps a{margin-top:16px}
+#partner .steps a{color:#e0efb9}
+#partner .steps strong{white-space:nowrap}
+.large #partner .steps strong{white-space:normal}

@@ -250,12 +250,12 @@ function product(p,trail=[]){
  show('О товаре',...(trail.length?[back]:[]),shell,details,rec)
 }
 all('[data-id]').forEach(b=>b.onclick=()=>product(products[+b.dataset.id]))
-const names=['Фиолетовый','Кремовый','Здоровье']
+const names=['Фиолетовый','Кремовый','«Здоровье» со стаканом Kardli']
 const short=['Косметика на основе бифидодрожжей','Косметика «Морское цветение»','Стакан Kardli']
 function kit(i){
  const [items,photos]=kits[i],strip=make('div','','photos')
  photos.forEach((f,j)=>strip.append(img(f,[short[i],i===2?'Зубная щётка':'Зубная паста','Прокладки','Салфетки','Гель для стирки','Средство для мытья посуды'][j])))
- show(names[i]+' · 275 PV',strip,make('p','Состав и описания из материалов Greenleaf. Производитель указывает свойства товаров в исходных описаниях.'),...items.map(([t,d,pics],j)=>disclosure([short[i],(i===1?'Дневные':'Ночные')+' гигиенические прокладки',t,t,t,t][j],t+'\n\n'+d,pics)),make('br'),btn('Сравнить наборы',compare,'pill light'),btn('Написать Виталию',talk))
+ show(names[i]+' · 275 PV',strip,make('p','«Платина» за 28 900 ₽. Выберите один из трёх наборов. Состав и описания из материалов Greenleaf. Производитель указывает свойства товаров в исходных описаниях.'),...items.map(([t,d,pics],j)=>disclosure([short[i],(i===1?'Дневные':'Ночные')+' гигиенические прокладки',t,t,t,t][j],t+'\n\n'+d,pics)),make('br'),btn('Сравнить наборы',compare,'pill light'),btn('Написать Виталию',talk))
 }
 function compare(){
  const cards=make('div','','sets')
@@ -264,7 +264,7 @@ function compare(){
  b.append(img('p'+(45+i)+'.png',''),make('b',n),make('span',short[i]),make('span',i===2?'Зубная щётка':'Зубная паста'),make('span',i===1?'Дневные прокладки':'Ночные прокладки'),make('span','Подробнее →'))
  cards.append(b)
  })
- show('Сравнение наборов',make('p','Во всех трёх наборах есть бамбуковые салфетки, гель для стирки и средство для мытья посуды. Объём каждого набора — 275 PV.'),cards)
+ show('Сравнение наборов',make('p','«Платина» за 28 900 ₽ включает один набор на выбор. Во всех трёх наборах есть бамбуковые салфетки, гель для стирки и средство для мытья посуды. Объём каждого набора — 275 PV.'),cards)
 }
 all('[data-kit]').forEach(b=>b.onclick=()=>kit(+b.dataset.kit))
 $('[data-compare]').onclick=compare
