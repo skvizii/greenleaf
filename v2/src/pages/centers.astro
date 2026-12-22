@@ -3,11 +3,10 @@ import Symbols from '../Symbols.astro'
 import entries from '../centers.json'
 const directory = new Map<string,typeof entries>()
 for(const entry of entries){
+  if(!entry.city.trim()||/не указан/i.test(entry.city))continue
   if(!directory.has(entry.city))directory.set(entry.city,[])
   directory.get(entry.city)!.push(entry)
 }
-const previous=['Астана','Белебей','Высокая гора (Казань)','Киров','Лангепас','Нефтеюганск','Петропавловск']
-for(const city of previous)directory.set(city,[])
 const cities=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'ru'))
 function dial(raw:string){
   const digits=raw.replace(/\D/g,'')
@@ -39,7 +38,7 @@ const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
   <a class="textlink" href="https://greenleaffamilyrussia.ru/greenleafservicecentersrussia" target="_blank" rel="noopener noreferrer">Исходный справочник <svg class="ne"><use href="#arr"/></svg></a>
 </div></section>
 <section class="wrap block centers" aria-labelledby="cities-title">
-  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Разделов: {cities.length}</span></div>
+  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Городов: {cities.length}</span></div>
   <div class="city-search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
     <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городу или номеру центра" placeholder="Город или номер СЦ"/>
@@ -50,13 +49,10 @@ const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
     const list=directory.get(city)!
     return <li data-city={city}><details class="city">
       <summary><span>{city}</span>{list.length>0&&<b aria-label={'Центров — '+list.length}>{list.length}</b>}</summary>
-      {!list.length&&<article><p>В исходном справочнике нет контактов для этого города.</p><a href="../#contacts">Уточнить у Виталия</a></article>}
-      {list.map(({code,contact,address,order})=><article data-code={code}>
+      {list.map(({code,contact,address})=><article data-code={code}>
         <h3>СЦ {code}</h3>
-        <p>{splitContact(contact).map(part=>dial(part)?<a href={'tel:'+dial(part)}>{part}</a>:part)}</p>
-        {!/\d/.test(contact)&&<p>Телефон не указан</p>}
-        <p>{address||'Адрес и часы работы не указаны'}</p>
-        {order&&<a href={order} target="_blank" rel="noopener noreferrer">Заказать онлайн ↗</a>}
+        {contact?.trim()&&<p>{splitContact(contact).map(part=>dial(part)?<a href={'tel:'+dial(part)}>{part}</a>:part)}</p>}
+        {address?.trim()&&<p>{address}</p>}
       </article>)}
     </details></li>
   })}
