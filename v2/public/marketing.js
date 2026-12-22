@@ -48,7 +48,6 @@ const all=selector=>[...document.querySelectorAll(selector)]
 const inputs=all('[data-field]')
 const samples={daily:2,monthly:2}
 let exampleLevel=false
-let kit=new URLSearchParams(location.search).get('kit')==='health'?'health':'base'
 const visited={daily:true,monthly:false}
 const edited={daily:false,monthly:false}
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
@@ -269,19 +268,9 @@ function populate(values){
     get(id).value=values[id]||''
   }
 }
-function platinumChoice(){
-  if(rank()!==3)return ''
-  if(kit==='health')return 'Набор «Здоровье» с маслом криля за 35 000 ₽.'
-  const gift=get('gift')
-  return 'Стартовый набор за 28 900 ₽'+(gift.value?' — '+gift.selectedOptions[0].textContent:'')+'.'
-}
 function render(){
   const upper=rank()>=3
   const {pv,percent}=packages[rank()]
-  get('platinum').hidden=rank()!==3
-  get('base-pack').hidden=kit!=='base'
-  get('health-pack').hidden=kit!=='health'
-  all('[data-kit-price]').forEach(b=>pressed(b,b.dataset.kitPrice===kit))
   all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode))
   all('[data-view]').forEach(b=>pressed(b,(b.dataset.view==='simple')===simple))
   all('[data-sample]').forEach(b=>pressed(b,Number(b.dataset.sample)===samples[mode]))
@@ -358,14 +347,12 @@ function render(){
   }
   draft=['Виталий, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
     'Мой пакет — '+get('tier').selectedOptions[0].textContent+'.',get('period-title').textContent+' — '+cash(total)+'.',
-    platinumChoice(),simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
+    simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
     'Подходят ли мне эти бонусы?'].filter(Boolean).join('\n')
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()})
 all('[data-view]').forEach(b=>b.onclick=()=>{simple=b.dataset.view==='simple';render()})
 get('tier').onchange=render
-get('gift').onchange=render
-all('[data-kit-price]').forEach(b=>b.onclick=()=>{kit=b.dataset.kitPrice;render()})
 get('transfer').onclick=()=>{visited[mode]=true;edited[mode]=false;render()}
 inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited[mode]=true;render()})
 all('#simple input').forEach(el=>el.oninput=()=>{
