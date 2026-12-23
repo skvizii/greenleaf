@@ -11,7 +11,6 @@ const countLabel=(n:number)=>n+' '+(n%100>=11&&n%100<=14?'товаров':n%10==
 const names=['Фиолетовый','Кремовый','«Здоровье» со стаканом Kardli']
 const videos=['Презентация компании','Greenleaf по всему миру','Сертификаты','Greenleaf в России','Что такое Greenleaf','Фоновый ролик Greenleaf']
 const social=[['Telegram','https://t.me/+79053170270'],['WhatsApp','https://wa.me/79053170270'],['ВКонтакте','https://vk.ru/aliyainvest'],['Позвонить','tel:+79053170270']]
-const external="https://xn--80aaajcmapeahqleykmtil0bk6a7d8m.xn--p1ai/виталий-бугров-г-клин/"
 const qa=[
 ['Как заказать продукцию?','Выберите товар в каталоге и отправьте Алии его название или артикул. У неё можно уточнить наличие, текущую цену и условия доставки.'],
 ['Чем отличаются цены в каталоге?','Первая цена указана для покупателя, вторая — для партнёра. Для некоторых товаров в прайсе отдельно указаны купоны. Уточните у Алии, как их использовать.'],
@@ -129,13 +128,13 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <div><div class="eyebrow">Казань</div><h2>Алия Исламова</h2><p>Помогу подобрать продукцию, разобраться в ценах и условиях партнёрства. Напишите мне в удобном мессенджере.</p><p><a href="tel:+79053170270">+7 (905) 317-02-70</a> · WhatsApp, Telegram, MAX</p>
 <div id="channels">{social.map(([a,url])=><a href={url} class="row" target="_blank" rel="noopener noreferrer">{a} <svg class="ne"><use href="#arr"/></svg></a>)}</div></div></div></section>
 </main>
-<footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Алия Исламова · Казань</small><a href={external} target="_blank" rel="noopener noreferrer">Исходный каталог ↗</a><a href="#top">Наверх ↑</a></footer>
+<footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Алия Исламова · Казань</small><a href="#top">Наверх ↑</a></footer>
 <dialog id="shop" aria-label="Каталог продукции">
 <div class="dhead"><h2>Каталог</h2><button data-close aria-label="Закрыть">×</button></div>
 <div class="filters"><input type="search" aria-label="Найти товар" placeholder="Название или артикул"/><select aria-label="Категория"><option value="-1">Все категории</option>{categories.map((s,i)=><option value={i}>{s}</option>)}</select><select aria-label="Раздел"></select></div>
 <div class="results" role="status"></div><div class="grid"></div><button class="pill more">Показать ещё</button>
 <p>Здесь представлена часть ассортимента. Наличие, цены и условия использования купонов уточняйте у Алии.</p>
-<div class="actions"><button class="pill" data-chat>Написать Алии</button><a href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF ↗</a><a href={external} target="_blank" rel="noopener">Исходный каталог ↗</a></div>
+<div class="actions"><button class="pill" data-chat>Написать Алии</button><a href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF ↗</a></div>
 </dialog>
 <dialog id="view" aria-labelledby="title"><div class="dhead"><h2 id="title"></h2><button data-close aria-label="Закрыть">×</button></div><div class="content"></div></dialog>
 <dialog id="chat" aria-label="Связаться с Алией"><div class="dhead"><h2>Алия Исламова</h2><button data-close aria-label="Закрыть">×</button></div><p>Выберите, где вам удобнее написать.</p></dialog>
