@@ -141,8 +141,8 @@ rail.addEventListener('scroll',()=>{
 const price=p=>Number(p[4].replace(/ /g,'')).toLocaleString('ru-RU')+' ₽'
 function tile(p,action){
  const button=btn('',action,'stock')
- const frame=make('span','','stock-photo'),pic=img(p[6],'')
- pic.loading='lazy'
+ const frame=make('span','','stock-photo'),pic=make('img')
+ pic.loading='eager';pic.decoding='async';pic.alt='';pic.src='./m/'+p[6]
  frame.append(pic)
  button.append(frame,make('span',p[2],'stock-name'),make('b',price(p)),make('small',p[3]))
  return button
