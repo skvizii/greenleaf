@@ -233,7 +233,7 @@ function product(p,trail=[]){
  const photo=make('div','','detail-photo')
  photo.append(img(p[6],p[2]))
  const info=make('div','','detail-info')
- info.append(make('small',[p[1],p[8]].filter(Boolean).join(' · ')),make('h3',p[2]),make('strong',price(p)),make('p','Для партнёра — '+p[5].replace(/^([\d ,]+?)(?= *\/|$)/,'$1 ₽')+' · '+p[3]),btn('Уточнить у Виталия',talk))
+ info.append(make('small',[p[1],p[8]].filter(Boolean).join(' · ')),make('h3',p[2]),make('strong',price(p)),make('p','Для партнёра — '+p[5].replace(/^([\d ,]+?)(?= *\/|$)/,'$1 ₽')+' · '+p[3]),btn('Уточнить у Алии',talk))
  if(p[9])info.append(productVideo(p[9]))
  shell.append(photo,info)
  const rec=make('section','','related')
@@ -255,7 +255,7 @@ const short=['Косметика на основе бифидодрожжей','
 function kit(i){
  const [items,photos]=kits[i],strip=make('div','','photos')
  photos.forEach((f,j)=>strip.append(img(f,[short[i],i===2?'Зубная щётка':'Зубная паста','Прокладки','Салфетки','Гель для стирки','Средство для мытья посуды'][j])))
- show(names[i]+' · 275 PV',strip,make('p','«Платина» за 28 900 ₽. Выберите один из трёх наборов. Состав и описания из материалов Greenleaf. Производитель указывает свойства товаров в исходных описаниях.'),...items.map(([t,d,pics],j)=>disclosure([short[i],(i===1?'Дневные':'Ночные')+' гигиенические прокладки',t,t,t,t][j],t+'\n\n'+d,pics)),make('br'),btn('Сравнить наборы',compare,'pill light'),btn('Написать Виталию',talk))
+ show(names[i]+' · 275 PV',strip,make('p','«Платина» за 28 900 ₽. Выберите один из трёх наборов. Состав и описания из материалов Greenleaf. Производитель указывает свойства товаров в исходных описаниях.'),...items.map(([t,d,pics],j)=>disclosure([short[i],(i===1?'Дневные':'Ночные')+' гигиенические прокладки',t,t,t,t][j],t+'\n\n'+d,pics)),make('br'),btn('Сравнить наборы',compare,'pill light'),btn('Написать Алии',talk))
 }
 function compare(){
  const cards=make('div','','sets')

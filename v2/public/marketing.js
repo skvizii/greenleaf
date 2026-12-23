@@ -352,7 +352,7 @@ function render(){
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&out.animate)
       out.animate([{opacity:.78,transform:'translateY(2px)'},{opacity:1,transform:'none'}],{duration:180})
   }
-  draft=['Виталий, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
+  draft=['Алия, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
     'Мой пакет — '+get('tier').selectedOptions[0].textContent+'.',get('period-title').textContent+' — '+cash(total)+'.',
     simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
     'Подходят ли мне эти бонусы?'].filter(Boolean).join('\n')
@@ -430,8 +430,8 @@ get('example').onclick=()=>{
 const message=get('message')
 function links(){
   const text=encodeURIComponent(message.value)
-  get('telegram').href='https://t.me/fifa1978?text='+text
-  get('whatsapp').href='https://wa.me/79671080068?text='+text
+  get('telegram').href='https://t.me/+79053170270?text='+text
+  get('whatsapp').href='https://wa.me/79053170270?text='+text
   get('copy-result').textContent=''
 }
 message.oninput=links

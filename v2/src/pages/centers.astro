@@ -1,27 +1,14 @@
 ---
 import Symbols from '../Symbols.astro'
-import entries from '../centers.json'
-const directory = new Map<string,typeof entries>()
-for(const entry of entries){
-  if(!directory.has(entry.city))directory.set(entry.city,[])
-  directory.get(entry.city)!.push(entry)
-}
-const previous=['Астана','Белебей','Высокая гора (Казань)','Киров','Лангепас','Нефтеюганск','Петропавловск']
-for(const city of previous)directory.set(city,[])
-const cities=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'ru'))
-function dial(raw:string){
-  const digits=raw.replace(/\D/g,'')
-  if(digits.length===11 && /^[78]/.test(digits))return '+7'+digits.slice(1)
-  return !raw.startsWith('+7') && raw.startsWith('+') && digits.length>=10 && digits.length<=15?'+'+digits:''
-}
-const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
+import cityNames from '../cities.json'
+const cities=[...cityNames].sort((a,b)=>a.localeCompare(b,'ru'))
 ---
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Сервисные центры Greenleaf</title>
-  <meta name="description" content="Адреса, телефоны и часы работы сервисных центров Greenleaf."/>
+  <meta name="description" content="Города, в которых представлены сервисные центры Greenleaf."/>
   <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
   <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
 </head>
@@ -35,33 +22,19 @@ const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
 <section class="grove centers-hero"><div class="wrap block">
   <div class="eyebrow">Greenleaf</div>
   <h1>Сервисные<br/><em>центры</em></h1>
-  <p>Выберите город, чтобы посмотреть адреса, телефоны и часы работы. Перед поездкой уточните график в центре.</p>
-  <a class="textlink" href="https://greenleaffamilyrussia.ru/greenleafservicecentersrussia" target="_blank" rel="noopener noreferrer">Исходный справочник <svg class="ne"><use href="#arr"/></svg></a>
+  <p>Города, в которых представлены сервисные центры Greenleaf.</p>
 </div></section>
 <section class="wrap block centers" aria-labelledby="cities-title">
-  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Разделов: {cities.length}</span></div>
+  <div class="heading"><h2 id="cities-title">Города</h2><span id="city-count" role="status" aria-live="polite">Городов: {cities.length}</span></div>
   <div class="city-search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-    <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городу или номеру центра" placeholder="Город или номер СЦ"/>
+    <input id="city-search" type="search" autocomplete="off" aria-label="Поиск по городу" placeholder="Название города"/>
     <button id="clear-city" type="button" class="textlink" hidden>Очистить</button>
   </div>
   <ul id="city-list" class="city-list">
-  {cities.map(city=>{
-    const list=directory.get(city)!
-    return <li data-city={city}><details class="city">
-      <summary><span>{city}</span>{list.length>0&&<b aria-label={'Центров — '+list.length}>{list.length}</b>}</summary>
-      {!list.length&&<article><p>В исходном справочнике нет контактов для этого города.</p><a href="../#contacts">Уточнить у Виталия</a></article>}
-      {list.map(({code,contact,address,order})=><article data-code={code}>
-        <h3>СЦ {code}</h3>
-        <p>{splitContact(contact).map(part=>dial(part)?<a href={'tel:'+dial(part)}>{part}</a>:part)}</p>
-        {!/\d/.test(contact)&&<p>Телефон не указан</p>}
-        <p>{address||'Адрес и часы работы не указаны'}</p>
-        {order&&<a href={order} target="_blank" rel="noopener noreferrer">Заказать онлайн ↗</a>}
-      </article>)}
-    </details></li>
-  })}
+  {cities.map(city=><li data-city={city}><span class="city-name">{city}</span></li>)}
   </ul>
-  <p id="city-empty" class="empty" hidden>По вашему запросу ничего не найдено. Попробуйте другой город или номер центра.</p>
+  <p id="city-empty" class="empty" hidden>По вашему запросу ничего не найдено. Попробуйте другой город.</p>
   <noscript>Поиск доступен при включённом JavaScript; полный список показан выше.</noscript>
 </section>
 </main>
@@ -83,6 +56,7 @@ const splitContact=(text:string)=>text.split(/(\+?\d[\d() .–-]{8,}\d)/g)
   .city-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
   .city-list{align-items:start}
   .city-list li{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow-wrap:anywhere;min-width:0}
+  .city-name{display:block;padding:18px 16px;font-weight:600}
   .city{border:0}
   .city[open]{background:#f2f6ec;border-radius:18px}
   .city summary{padding:16px;min-height:70px;gap:10px}

@@ -21,7 +21,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Маркетинг Greenleaf — видео и калькулятор доходов партнёра</title>
-  <meta name="description" content="Посмотрите разбор маркетинг-плана Greenleaf с Виталием Бугровым и рассчитайте примерные бонусы за регистрации и покупки в рублях."/>
+  <meta name="description" content="Посмотрите разбор маркетинг-плана Greenleaf и рассчитайте примерные бонусы за регистрации и покупки в рублях."/>
   <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
   <meta property="og:title" content="Маркетинг Greenleaf и калькулятор доходов"/>
   <meta property="og:image" content="../partner/cover.jpg"/>
@@ -46,12 +46,12 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
     <div>
       <div class="eyebrow">Партнёрская программа</div>
       <h1>Маркетинг<br/><em>Greenleaf</em></h1>
-      <p>Виталий Бугров объясняет, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
+      <p>В видео разобрано, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
       <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
     </div>
     <div class="lesson">
       <div class="player">
-      <video id="lesson" aria-label="Виталий Бугров о маркетинг-плане Greenleaf" controls playsinline preload="metadata" width="540" height="304" poster="../partner/cover.jpg">
+      <video id="lesson" aria-label="Разбор маркетинг-плана Greenleaf" controls playsinline preload="metadata" width="540" height="304" poster="../partner/cover.jpg">
         <source src="../partner/marketing.webm" type='video/webm; codecs="vp9, opus"'/>
         <source src="../partner/marketing.mp4" type="video/mp4"/>
         <a href="../partner/marketing.mp4">Открыть видео MP4</a>
@@ -183,7 +183,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
         <p id="without-levels" hidden></p>
         <p id="limits"></p>
         <p class="notice">Это пример расчёта по видео. Доход не гарантирован. Расходы и налоги не учтены.</p>
-        <button id="discuss">Обсудить мой расчёт с Виталием <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></button>
+        <button id="discuss">Обсудить мой расчёт с Алией <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></button>
       </section>
       <details class="formula"><summary>Как получилась сумма</summary><div id="math"></div></details>
     </div>
@@ -191,10 +191,10 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
 </section>
 <section class="notes tint">
   <div class="wrap block split">
-    <div><h2>Что важно учесть</h2><p>Перед регистрацией уточните у Виталия действующие условия для вашего пакета и статуса.</p><a href="../#contacts" class="pill">Спросить Виталия <svg class="ne"><use href="#arr"/></svg></a></div>
+    <div><h2>Что важно учесть</h2><p>Перед регистрацией уточните у Алии действующие условия для вашего пакета и статуса.</p><a href="../#contacts" class="pill">Спросить Алии <svg class="ne"><use href="#arr"/></svg></a></div>
     <div>
       <details><summary>Чем отличаются PV и рубли?</summary><p>PV — баллы, которые компания присваивает товарам и наборам. В расчёте участвуют баллы, а не цена покупки. Пакету «Платина» соответствует 275 PV.</p></details>
-      <details><summary>Что считать закрытым уровнем?</summary><p>В примере из видео партнёры слева и справа на одной глубине приобрели по пакету «Платина». За такой уровень начисляют 88 условных единиц. Укажите число подтверждённых уровней для выбранного пакета. Для смешанных пар уточните расчёт у Виталия.</p></details>
+      <details><summary>Что считать закрытым уровнем?</summary><p>В примере из видео партнёры слева и справа на одной глубине приобрели по пакету «Платина». За такой уровень начисляют 88 условных единиц. Укажите число подтверждённых уровней для выбранного пакета. Для смешанных пар уточните расчёт у Алии.</p></details>
       <details><summary>Как учитываются покупки за месяц?</summary><p>Введите только объём, за который вам положен бонус. Он зависит от личной активности, ранга и того, какие уровни компания учитывает. Для первых трёх пакетов в видео указано ограничение до 10-го уровня, для «Платины» и выше — до 50-го. Возврат за свои покупки начисляют в следующем месяце.</p></details>
       <details><summary>Какие выплаты остались за рамками расчёта?</summary><p>Дневные бонусы за регистрации, уровни и купоны считаются отдельно от ежемесячных бонусов за покупки. Калькулятор не умножает один день на 30. Лидерские бонусы и премии директоров зависят от квалификации и оборота компании, поэтому в сумму не входят.</p></details>
     </div>
@@ -210,7 +210,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
 </dialog>
 <dialog id="draft" aria-labelledby="draft-title">
   <div class="dhead"><h2 id="draft-title">Обсудить расчёт</h2><button id="close-draft" aria-label="Закрыть">×</button></div>
-  <label for="message">Сообщение для Виталия</label>
+  <label for="message">Сообщение для Алии</label>
   <textarea id="message" rows="8" maxlength="1200"></textarea>
   <p>Текст можно изменить. Он передаётся в выбранный мессенджер при открытии ссылки. Отправляете сообщение вы сами.</p>
   <div class="actions">

@@ -1,7 +1,7 @@
 import http from 'node:http'
 import fs from 'node:fs'
 import {extname} from 'node:path'
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm','.woff2':'font/woff2','.txt':'text/plain','.pdf':'application/pdf'}
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm','.woff2':'font/woff2','.txt':'text/plain','.pdf':'application/pdf'}
 const files=new Map()
 for(const x of fs.readdirSync('dist',{recursive:true})){
  const f='dist/'+x

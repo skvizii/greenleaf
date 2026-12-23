@@ -287,3 +287,5 @@ footer .brand-mark svg{top:-22%}
   .bar.with-centers{grid-template-rows:minmax(60px,auto) auto;gap:0 6px;padding-bottom:8px}
   .with-centers>.centers-cta{min-height:44px;padding:8px 12px;font-size:.88rem}
 }
+
+.category.still img[src*="covers/"]{object-position:center top}
