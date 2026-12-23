@@ -67,7 +67,7 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <div class="heading"><h2>Каталог продукции</h2><button class="textlink" data-cat="-1">Все товары <svg><use href="#arr"/></svg></button></div>
 <div class="rail" aria-label="Категории товаров">{covers.map(page=><div class="spread">{page.map(i=>
 <button data-cat={i} class="category still">
-<img loading="lazy" src={'./m/'+photos[i]} alt=""/>
+<img loading="eager" decoding="async" fetchpriority="low" src={'./m/'+photos[i]} alt=""/>
 <span class="cat-copy"><span>{categories[i]}</span><small>{countLabel(counts[i])}</small></span><svg class="ne"><use href="#arr"/></svg>
 </button>)}</div>)}</div>
 <div class="heading foot"><a class="textlink" href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF <svg class="ne"><use href="#arr"/></svg></a>
