@@ -186,7 +186,7 @@ function productVideo(url){
   player.controls=true;player.controlsList='nodownload';player.playsInline=true
   const msg=make('small','Загрузка видео…')
   player.onplaying=()=>msg.remove()
-  player.onerror=()=>{msg.textContent='Не удалось открыть ролик. Проверьте подключение или откройте исходный каталог.';player.remove()}
+  player.onerror=()=>{msg.textContent='Не удалось открыть ролик. Проверьте подключение и попробуйте ещё раз.';player.remove()}
   player.src=url
   wrap.replaceChildren(player,msg)
   player.play().catch(()=>{if(player.error)player.onerror();else msg.textContent='Нажмите кнопку воспроизведения.'})
@@ -250,21 +250,21 @@ function product(p,trail=[]){
  show('О товаре',...(trail.length?[back]:[]),shell,details,rec)
 }
 all('[data-id]').forEach(b=>b.onclick=()=>product(products[+b.dataset.id]))
-const names=['Фиолетовый','Кремовый','«Здоровье» со стаканом Kardli']
-const short=['Косметика на основе бифидодрожжей','Косметика «Морское цветение»','Стакан Kardli']
+const names=['Фиолетовый','Белый','С турмалиновым стаканом']
+const availability='На фото показан пример. Пять наименований в наборе зависят от наличия товара на складе.'
 function kit(i){
- const [items,photos]=kits[i],strip=make('div','','photos')
- photos.forEach((f,j)=>strip.append(img(f,[short[i],i===2?'Зубная щётка':'Зубная паста','Прокладки','Салфетки','Гель для стирки','Средство для мытья посуды'][j])))
- show(names[i]+' · 275 PV',strip,make('p','«Платина» за 28 900 ₽. Выберите один из трёх наборов. Состав и описания из материалов Greenleaf. Производитель указывает свойства товаров в исходных описаниях.'),...items.map(([t,d,pics],j)=>disclosure([short[i],(i===1?'Дневные':'Ночные')+' гигиенические прокладки',t,t,t,t][j],t+'\n\n'+d,pics)),make('br'),btn('Сравнить наборы',compare,'pill light'),btn('Написать Алии',talk))
+ const photo=img('p'+(45+i)+'.png','')
+ photo.className='kit-example'
+ show(names[i]+' · 275 PV',photo,make('p','«Платина» за 28 900 ₽. '+availability),btn('Сравнить наборы',compare,'pill light'),btn('Написать Алие',talk))
 }
 function compare(){
  const cards=make('div','','sets')
  names.forEach((n,i)=>{
  const b=btn('',()=>kit(i),'')
- b.append(img('p'+(45+i)+'.png',''),make('b',n),make('span',short[i]),make('span',i===2?'Зубная щётка':'Зубная паста'),make('span',i===1?'Дневные прокладки':'Ночные прокладки'),make('span','Подробнее →'))
+ b.append(img('p'+(45+i)+'.png',''),make('b',n),make('span','Подробнее →'))
  cards.append(b)
  })
- show('Сравнение наборов',make('p','«Платина» за 28 900 ₽ включает один набор на выбор. Во всех трёх наборах есть бамбуковые салфетки, гель для стирки и средство для мытья посуды. Объём каждого набора — 275 PV.'),cards)
+ show('Сравнение наборов',make('p','«Платина» за 28 900 ₽ включает один набор на выбор. Каждый даёт 275 PV. '+availability),cards)
 }
 all('[data-kit]').forEach(b=>b.onclick=()=>kit(+b.dataset.kit))
 $('[data-compare]').onclick=compare

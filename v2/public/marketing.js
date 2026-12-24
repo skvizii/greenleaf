@@ -10,56 +10,19 @@ document.addEventListener('click',event=>{if(!burger.contains(event.target)) men
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape' && get('menu').classList.contains('open')){menu(false);burger.focus()}
 })
-const video = get('lesson')
+
 function adaptText(){
   document.body.classList.toggle('large',parseFloat(getComputedStyle(document.documentElement).fontSize)>21)
 }
 adaptText()
 new ResizeObserver(adaptText).observe(document.documentElement)
-const videoStatus=get('video-status'), videoError=get('video-error')
-let pendingSeek=null
-const clearStatus=()=>{videoStatus.hidden=true}
-const loading=()=>{if(!video.paused&&!video.ended){videoError.hidden=true;videoStatus.hidden=false}}
-video.addEventListener('waiting',loading)
-video.addEventListener('stalled',loading)
-for(const event of ['playing','pause','ended','canplay'])video.addEventListener(event,clearStatus)
-video.addEventListener('error',()=>{clearStatus();videoError.hidden=false})
-video.addEventListener('loadedmetadata',()=>{
-  if(pendingSeek!==null){video.currentTime=pendingSeek;pendingSeek=null}
-})
-function playLesson(time){
-  get('chapters').open = false
-  videoError.hidden = true
-  if(time!==undefined){
-    if(video.readyState>=1)video.currentTime=time
-    else pendingSeek=time
-  }
-  video.play().catch(e=>{if(e.name!=='AbortError'){clearStatus();videoError.hidden=false}})
-  video.focus({preventScroll:true})
-  if(time!==undefined)video.scrollIntoView({block:'center'})
-}
-for(const button of document.querySelectorAll('[data-time]')){
-  button.onclick = () => playLesson(Number(button.dataset.time))
-}
-document.addEventListener('click',e=>{if(!get('chapters').contains(e.target))get('chapters').open=false})
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && get('chapters').open){
-    get('chapters').open=false
-    get('chapters').querySelector('summary').focus()
-  }
-})
-
 const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:4})
 const cash=cents=>(cents/100).toLocaleString('ru-RU',{minimumFractionDigits:cents%100?2:0})+' ₽'
 const all=selector=>[...document.querySelectorAll(selector)]
 const inputs=all('[data-field]')
-const samples={daily:2,monthly:2}
-let exampleLevel=false
-const visited={daily:true,monthly:false}
-const edited={daily:false,monthly:false}
+let selected=2,growth=0,simple=true,edited=false,draft=''
+const buyerRank=()=>Number(get('buyer-tier').value)
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on))
-let mode='daily',simple=true,draft=''
-const daily=()=>mode==='daily'
 const rank=()=>Number(get('tier').value)
 const people=n=>n+(n%10===1&&n%100!==11?' человек':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?' человека':' человек')
 function amount(id,errors,max=99999999,integer=false){
@@ -68,7 +31,7 @@ function amount(id,errors,max=99999999,integer=false){
   const bad=!Number.isFinite(n)||n>max||el.validity.badInput
   el.setAttribute('aria-invalid',String(bad))
   if(bad){
-    errors.push(el.labels[0].textContent.trim().replace(/\s*(PV|шт\.|у\. е\.)$/,'')+' — '+(integer||id==='pairs'?'целое число':'число с точностью до сотых')+' от 0 до '+fmt(id==='used'?13200:max)+'.')
+    errors.push(el.labels[0].textContent.trim().replace(/\s*(PV|шт\.|\$)$/,'')+' — '+(integer||id==='pairs'?'целое число':'число с точностью до сотых')+' от 0 до '+fmt(max)+'.')
     return 0
   }
   return n
@@ -81,15 +44,15 @@ function drawSide(id,count,pv,smaller){
 // Один корень и не более двух дочерних позиций у каждого участника.
 const root={id:0,children:[null,null]}
 let counts=[-1,-1],moving,targets=[],lastDrawing=''
-function arrange(left,right,compact=false){
+function arrange(left,right){
   counts=[left,right]
   let id=0
   counts.forEach((size,side)=>{
     const nodes=Array.from({length:size},()=>({id:++id,children:[null,null]}))
     root.children[side]=nodes[0]||null
     for(let i=1;i<size;i++){
-      const parent=nodes[compact?Math.floor((i-1)/2):i-1]
-      parent.children[compact?(i-1)%2:side]=nodes[i]
+      const parent=nodes[Math.floor((i-1)/2)]
+      parent.children[(i-1)%2]=nodes[i]
     }
   })
   lastDrawing=''
@@ -192,9 +155,8 @@ function placementChanged(){
     return size
   })
   lastDrawing=''
-  samples.daily=0
-  exampleLevel=false
-  get('levels').value=0
+  selected=0
+  growth=0
   render()
 }
 get('apply-move').onclick=()=>{
@@ -209,140 +171,113 @@ get('apply-move').onclick=()=>{
   document.querySelector('[data-node="'+moving.id+'"]').focus()
 }
 get('compact-tree').onclick=()=>{
-  arrange(...counts,true)
+  arrange(...counts)
   placementChanged()
 }
 function simpleData(errors){
-  const {pv,percent}=packages[rank()]
-  if(!daily()){
-    const n=Number(get('buyers').value)
-    const average=amount('average',errors,99999)
-    const personal=amount('self',errors)
-    const active=get('active').checked && personal>=15
-    get('active').disabled=personal<15
-    get('buyers-value').textContent=people(n)
-    get('eligibility').textContent=personal<15
-      ? 'При личных покупках меньше 15 PV в примере считаем только возврат за свои покупки.'
-      : 'В видео для статуса VIP указано 15 PV за месяц. Для других рангов порог может быть выше. Если сомневаетесь, снимите галочку.'
-    return {values:{personal,first:active?Math.round(n*average*100)/100:0},
-      summary:people(n)+' × '+fmt(average)+' PV. Ваши покупки — '+fmt(personal)+' PV. '+(active?'Учтены повторные покупки на уровнях с 1-го по 5-й.':'Бонус за покупки команды исключён.')}
-  }
+  const {pv}=packages[buyerRank()]
   const left=amount('west',errors,100,true),right=amount('east',errors,100,true)
-  const small=Math.min(left,right)
   const invited=get('invited')
   if(!errors.length)invited.max=String(left+right)
   const count=Number(invited.value)
   if(left!==counts[0]||right!==counts[1])arrange(left,right)
   measure(root)
-  const maxDepth=Math.min(...root.children.map(c=>c?.height||0))
-  const levels=amount('levels',errors,maxDepth,true)
+  const levels=Math.min(...root.children.map(c=>c?.height||0))
   drawMap(levels)
-  get('placement').textContent='Уровней с покупками с обеих сторон — '+maxDepth+'. Галочкой отмечены учтённые в примере уровни.'
+  const paired=Math.min(left,right)
+  const spare=Math.abs(left-right)*pv
+  get('placement').textContent='Закрыто уровней — '+levels+'. На каждом из них есть участники в обеих ветках.'
   get('compact-tree').hidden=Math.max(left,right)<3
-  get('depth').max=maxDepth
-  get('depth').value=levels
-  get('depth').disabled=!maxDepth
-  get('depth-value').textContent=levels+' из '+maxDepth
-  get('level-count').textContent=get('levels').getAttribute('aria-invalid')==='true'?'?':'· '+levels
-  invited.disabled=left+right===0
   get('invited-value').textContent=count+' из '+(left+right)
-  get('referral').textContent=rank()>=3?'В примерах вы пригласили всех. Если часть людей пригласили другие партнёры, уменьшите число ползунком. За ваши приглашения считаем 5%.':'Бонус за приглашения доступен с пакета «Платина».'
+  invited.disabled=left+right===0
+  get('referral').textContent=count===left+right?'Укажите, сколько участников вы пригласили лично.':count?'Остальных участников пригласила команда.':'Всех участников пригласила команда.'
   drawSide('west',left,pv,left<right)
   drawSide('east',right,pv,right<left)
-  get('team-info').textContent=!small?'Для бонуса нужны покупки в обеих группах.':
-    (left===right?'Группы равны. Берём одну из них.':'Меньше баллов '+(left<right?'слева.':'справа.'))+' Считаем '+percent+'% от '+fmt(small*pv)+' PV.'
-  const levelInfo=exampleLevel
-    ? 'В примере '+(levels===1?'закрыт 1 уровень.':levels<5?'закрыты '+levels+' уровня.':'закрыто '+levels+' уровней.')
-    : levels?'Закрыто уровней — '+levels+'.':'Бонус за уровни не включён.'
-  get('level-note').textContent=exampleLevel
-    ? 'Предположим, на каждом уровне по одному покупателю слева и справа. За каждую такую пару компания засчитала один уровень. В своём расчёте укажите только подтверждённые уровни.'
-    : 'На схеме учитываются только показанные покупки. Укажите число подтверждённых уровней. После перестановки отметьте их заново.'
-  return {values:teamVolumes({left,right,invited:count,levels},rank()),
-    summary:'Слева — '+left+', справа — '+right+'. По вашему приглашению — '+count+' из '+(left+right)+'. '+levelInfo}
+  get('team-info').textContent='Пар для командного бонуса — '+paired+'. '+(spare?'Без пары '+fmt(spare)+' PV '+(left>right?'слева.':'справа.'):'')
+  get('grow').textContent=growth===3?'Начать заново с двух человек':growth?'Добавить ещё '+people(2**(growth+1)):'Каждый приглашает двоих'
+  get('growth-help').textContent=growth?'Шаг '+growth+' из 3. '+(growth===1?'Вы пригласили двоих.':'Команда пригласила ещё '+people(2**growth)+'. Вы лично пригласили только первых двоих.'):'Пример в три шага. Сначала вы приглашаете двоих, затем каждый новый участник приглашает ещё двоих.'
+  return {values:teamVolumes({left,right,invited:count,levels},buyerRank()),
+    summary:left+right?'Слева — '+left+', справа — '+right+'. Лично вы пригласили '+count+' из '+(left+right)+'. Закрыто уровней — '+levels+'.':'В команде пока никого нет. За саму регистрацию бонусов нет.'}
 }
 function expertData(errors){
   const values={},parts=[]
-  for(const field of inputs.filter(f=>!f.hidden)){
+  for(const field of inputs){
     const id=field.dataset.field
     values[id]=amount(id,errors)
     if(values[id])parts.push(field.firstElementChild.textContent+' — '+fmt(values[id])+' '+field.querySelector('.amount span').textContent)
   }
+  if(!errors.length){
+    const {left,right,direct,pairs}=values
+    if(Math.round(direct*100)>Math.round((left+right)*100)){
+      get('direct').setAttribute('aria-invalid','true')
+      errors.push('Баллы за личные приглашения не могут превышать сумму баллов двух групп.')
+    }
+    if(pairs>Math.floor(Math.min(left,right)/275)){
+      get('pairs').setAttribute('aria-invalid','true')
+      errors.push('Для каждого нового уровня нужно не менее 275 PV с каждой стороны. Проверьте объёмы и число уровней.')
+    }
+  }
   return {values,summary:parts.join('. ')}
 }
 function populate(values){
-  for(const field of inputs.filter(f=>!f.hidden)){
+  for(const field of inputs){
     const id=field.dataset.field
     get(id).value=values[id]||''
   }
 }
 function render(){
-  const upper=rank()>=3
-  const {pv,percent}=packages[rank()]
-  all('[data-mode]').forEach(b=>pressed(b,b.dataset.mode===mode))
+  const {pv}=packages[buyerRank()]
   all('[data-view]').forEach(b=>pressed(b,(b.dataset.view==='simple')===simple))
-  all('[data-sample]').forEach(b=>pressed(b,Number(b.dataset.sample)===samples[mode]))
+  all('[data-sample]').forEach(b=>pressed(b,Number(b.dataset.sample)===selected))
+  get('buyer-field').hidden=!simple
   get('examples').hidden=get('simple').hidden=!simple
   get('expert').hidden=get('example').hidden=simple
-  get('transfer').hidden=!edited[mode]||!visited[mode]
-  get('day-help').hidden=get('day').hidden=!daily()
-  get('month-help').hidden=get('month').hidden=daily()
-  get('question').textContent=daily()?'Сколько человек купили набор за день?':'Сколько человек купили снова за месяц?'
-  get('hint').textContent=daily()?'Что такое баллы и группы?':'Что такое баллы и уровни?'
-  get('period-title').textContent=daily()?(simple&&exampleLevel?'Пример бонусов за день':'Бонусы за день'):'Бонусы за покупки за месяц'
+  get('transfer').hidden=!edited
+  const canUseLesson=simple&&rank()===3&&buyerRank()===3
+  get('lesson-option').hidden=!canUseLesson
+  if(!canUseLesson)get('whole-rubles').checked=false
+  const lesson=get('whole-rubles').checked
+  get('period-title').textContent='Пример бонусов за всю команду'
   get('mode-help').textContent=simple
-    ? daily()?'В примере каждый покупатель выбрал пакет на '+fmt(pv)+' баллов (PV). Для разных объёмов выберите «Для партнёра».'
-      :'Считаем свои покупки и повторные покупки команды на первых пяти уровнях. Для остальных бонусов выберите «Для партнёра».'
-    : daily()?'Укажите баллы новых наборов за день. Командный бонус — '+percent+'% от меньшей группы. '+(upper?'В личных приглашениях укажите баллы за наборы тех, кого пригласили сами.':'Бонус за приглашения доступен с «Платины».')
-      :'Введите только баллы, которые компания засчитала за месяц с учётом вашей активности. Распределите повторные покупки по уровням.'
-  inputs.forEach((f,i)=>f.hidden=(daily()?i>=6:i<6)||(!upper&&['direct','third','fourth'].includes(f.dataset.field)))
+    ? 'У каждого участника один пакет на '+fmt(pv)+' баллов (PV). Для разных объёмов выберите «Для партнёра».'
+    : 'Укажите объём каждой ветки в PV. Баллы за личные приглашения уже входят в этот объём. Считайте каждый уровень один раз.'
   const errors=[]
   let data
-  if(simple)visited[mode]=true
-  if(simple||(!edited[mode]&&visited[mode])){
+  if(simple||!edited){
     data=simpleData(errors)
-    if(!simple){
-      populate(errors.length?{}:data.values)
-      errors.length=0
-    }
+    if(!simple)populate(errors.length?{}:data.values)
   }
   if(!simple)data=expertData(errors)
   const {values,summary}=data
   get('errors').textContent=errors.join(' ')
-  if(simple&&daily()&&get('levels').getAttribute('aria-invalid')==='true')get('level-tip').open=true
   get('items').replaceChildren()
-  get('math').replaceChildren()
+  get('rate').textContent=lesson
+    ? 'Как в примере Алии для «Платины». За личное приглашение — 914 ₽, за пару — 1 828 ₽, за уровень — 5 852 ₽.'
+    : 'В Greenleaf 1 $ = 70 ₽. После удержания 5% остаётся 66,50 ₽. Для оценки берём 5% за личные приглашения и 5 852 ₽ за уровень на всех пакетах.'
   get('limits').textContent=''
-  get('without-levels').hidden=true
+  get('increment').hidden=true
   get('scenario').textContent=errors.length?'':simple?summary:
-    edited[mode]&&visited[mode]?'Расчёт по вашим данным в режиме партнёра.':''
+    edited?'Расчёт по вашим данным в режиме партнёра.':''
   get('discuss').disabled=!!errors.length
   const bars=all('.breakdown i')
   document.querySelector('.breakdown').hidden=!!errors.length
   if(errors.length){get('quick-total').textContent=get('total').textContent='—';return}
-  const {total,lines,notes,limits}=calculateRewards(mode,rank(),values)
-  const levelBonus=lines.find(line=>line.kind==='levels')
-  if(levelBonus?.cents){
-    get('without-levels').hidden=false
-    get('without-levels').textContent='Без бонуса за уровни — '+cash(total-levelBonus.cents)+'.'
+  const {total,lines,limits}=calculateRewards(rank(),values,lesson)
+  if(simple&&growth){
+    const previous=2**(growth-1)-1
+    const before=teamVolumes({left:previous,right:previous,invited:previous?2:0,levels:growth-1},buyerRank())
+    const delta=total-calculateRewards(rank(),before,lesson).total
+    get('increment').hidden=false
+    get('increment').textContent='На шаге '+growth+' добавилось '+cash(delta)+'.'
   }
-  const shown=lines.filter(l=>!simple||l.cents||l.label.startsWith('За команду')||l.label.startsWith('За свои')||l.label.startsWith('За повторные'))
-  const explain=text=>{const p=document.createElement('p');p.textContent=text;get('math').append(p)}
-  if(simple&&daily()&&exampleLevel)explain('В этом примере на каждом уровне по одному новому покупателю слева и справа. При другом расположении людей число закрытых уровней может отличаться.')
-  if(simple&&daily()&&values.pairs)explain('За один закрытый уровень по вашему пакету — '+packages[rank()].level+' у. е. Если уровень не засчитали, укажите 0 в поле «Закрыто за день».')
-  if(simple)explain(daily()?'Умножаем число покупателей в каждой группе на '+fmt(pv)+' PV. Предполагаем, что в этом месяце за уровни ещё ничего не начислили. Купоны не учитываем.':'В примере считаем только свои покупки и подходящие повторные покупки по ставке 4%.')
-  notes.forEach(explain)
+  const shown=lines.filter(l=>l.cents)
   bars.forEach((bar,i)=>bar.style.width=(total&&shown[i]?shown[i].cents*100/total:0)+'%')
-  shown.forEach(({label,cents,formula,detail})=>{
+  shown.forEach(({label,cents})=>{
     const dt=document.createElement('dt'),dd=document.createElement('dd')
     dt.textContent=label
-    if(detail){
-      const reason=document.createElement('small')
-      reason.textContent=detail
-      dt.append(reason)
-    }
     dd.textContent=cash(cents)
     get('items').append(dt,dd)
-    explain(label+' — '+formula+' = '+cash(cents))
+
   })
   get('limits').textContent=limits.join(' ')
   const out=get('total')
@@ -354,20 +289,28 @@ function render(){
   }
   draft=['Алия, здравствуйте! Помогите проверить мой расчёт Greenleaf.',
     'Мой пакет — '+get('tier').selectedOptions[0].textContent+'.',get('period-title').textContent+' — '+cash(total)+'.',
-    simple&&daily()?'Все выбрали такой же пакет.':'',summary,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
+    simple?'Участники — '+get('buyer-tier').selectedOptions[0].textContent+'.':'',summary,get('rate').textContent,...shown.map(l=>l.label+' — '+cash(l.cents)),...limits,
     'Подходят ли мне эти бонусы?'].filter(Boolean).join('\n')
 }
-all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()})
-all('[data-view]').forEach(b=>b.onclick=()=>{simple=b.dataset.view==='simple';render()})
-get('tier').onchange=render
-get('transfer').onclick=()=>{visited[mode]=true;edited[mode]=false;render()}
-inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited[mode]=true;render()})
+all('[data-view]').forEach(b=>b.onclick=()=>{
+  simple=b.dataset.view==='simple'
+  render()
+})
+get('buyer-tier').onchange=get('tier').onchange=render
+get('transfer').onclick=()=>{edited=false;render()}
+inputs.forEach(field=>get(field.dataset.field).oninput=()=>{edited=true;render()})
 all('#simple input').forEach(el=>el.oninput=()=>{
-  // Не переносим закрытый уровень из демонстрации на другую структуру команды.
-  if(el.id==='depth'){get('levels').value=el.value;exampleLevel=false}
-  if(el.id==='levels')exampleLevel=false
-  if(el.id==='west'||el.id==='east'){exampleLevel=false;get('levels').value=0}
-  samples[mode]=0
+  growth=0
+  if(el.id==='west'||el.id==='east'){
+      const slider=get('invited')
+      const wasAll=slider.value===slider.max
+      const size=Number(get('west').value)+Number(get('east').value)
+      if(size>=0&&size<=200&&Number.isInteger(size)){
+        slider.max=size
+        if(wasAll)slider.value=size
+      }
+  }
+  selected=0
   render()
 })
 all('[data-step]').forEach(b=>b.onclick=()=>{
@@ -375,57 +318,39 @@ all('[data-step]').forEach(b=>b.onclick=()=>{
   input.value=Math.max(0,Math.min(100,(Number(input.value)||0)+Number(b.dataset.step)))
   input.oninput()
 })
-function clearExampleLevel(){
-  if(exampleLevel)get('levels').value=0
-  exampleLevel=false
+get('grow').onclick=()=>{
+  const next=growth%3+1
+  sample(2**(next+1)-2,next)
 }
-function sample(n){
-  samples[mode]=n
-  if(daily()){
-    const team=dayExamples[n]
-    arrange(team.left,team.right)
-    get('west').value=team.left
-    get('east').value=team.right
-    get('invited').max=team.left+team.right
-    get('invited').value=team.invited
-    exampleLevel=team.levels>0
-    get('levels').value=team.levels
-  }else{
-    get('buyers').value=n
-    get('average').value=get('self').value=n?30:0
-    get('active').checked=!!n
-  }
+function sample(n,step=0){
+  selected=step?0:n
+  growth=step
+  arrange(n/2,n/2)
+  get('west').value=get('east').value=n/2
+  get('invited').max=n
+  get('invited').value=step?2:n
   render()
 }
 all('[data-sample]').forEach(b=>b.onclick=()=>{
   const n=Number(b.dataset.sample)
   if(n)sample(n)
   else{
-    if(daily())clearExampleLevel()
-    samples[mode]=0
+    growth=selected=0
     render()
-    get(daily()?'west':'buyers').focus()
+    get('west').focus()
   }
 })
+get('whole-rubles').onchange=render
 get('reset').onclick=()=>{
   if(simple)return sample(0)
-  edited[mode]=true
+  edited=true
   populate({})
   render()
 }
 get('example').onclick=()=>{
-  get('tier').value='3'
-  if(daily()){
-    // Обе кнопки примера загружают одну и ту же команду в оба режима.
-    edited.daily=false
-    visited.daily=true
-    sample(2)
-    return
-  }
-  edited.monthly=true
-  render()
-  populate({personal:120,first:200,second:120,third:500,fourth:500})
-  render()
+  get('tier').value=get('buyer-tier').value='3'
+  edited=false
+  sample(2)
 }
 const message=get('message')
 function links(){

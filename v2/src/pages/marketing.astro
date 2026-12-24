@@ -1,30 +1,21 @@
 ---
 import Symbols from '../Symbols.astro'
-const chapters = [
-  [0, 'Стартовые наборы'], [44, 'Личные приглашения'], [61, 'Командный бонус'],
-  [81, 'Бонус за уровни'], [109, 'Перевод баллов в рубли'], [251, 'Приобретение купонов'],
-  [269, 'Повторные покупки'], [303, 'Возврат за личные покупки'], [317, 'Покупки в двух группах'],
-  [515, 'Лидерские бонусы и премии'], [584, 'Как сохранить активность']
-] as const
+const tiers=['Платина · 275 PV','Бриллиант · 825 PV','Корона · 1 650 PV']
 const fields = [
  ['left','Левая группа','PV'],['right','Правая группа','PV'],
- ['direct','Личные приглашения','PV'],['pairs','Закрытые уровни','шт.'],
- ['used','Уже начислено за уровни в этом месяце','у. е.'],['coupon','Покупки купонов до 40‑го уровня','у. е.'],
- ['personal','Ваши покупки','PV'],['binary','Покупки в двух группах','PV'],
- ['first','1–5-й уровни · 4%','PV'],['second','6–10-й уровни · 3%','PV'],
- ['third','11–30-й уровни · 1%','PV'],['fourth','31–50-й уровни · 0,5%','PV']
+ ['direct','Личные приглашения','PV'],['pairs','Новые закрытые уровни','шт.'],
+
 ]
-const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
 ---
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Маркетинг Greenleaf — видео и калькулятор доходов партнёра</title>
-  <meta name="description" content="Посмотрите разбор маркетинг-плана Greenleaf и рассчитайте примерные бонусы за регистрации и покупки в рублях."/>
+  <title>Маркетинг Greenleaf — калькулятор доходов партнёра</title>
+  <meta name="description" content="Выберите пакет Greenleaf, разместите участников в двух ветках команды и посмотрите, как меняется примерная сумма бонусов в рублях."/>
   <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
   <meta property="og:title" content="Маркетинг Greenleaf и калькулятор доходов"/>
-  <meta property="og:image" content="../partner/cover.jpg"/>
+  <meta property="og:image" content="../m/p1.png"/>
   <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
   <link rel="stylesheet" href="../marketing.css"/>
   <script is:inline defer src="../rewards.js"></script>
@@ -46,26 +37,9 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
     <div>
       <div class="eyebrow">Партнёрская программа</div>
       <h1>Маркетинг<br/><em>Greenleaf</em></h1>
-      <p>В видео разобрано, за что партнёры получают бонусы и как перевести баллы в рубли.</p>
-      <div class="actions"><a href="#calculator" class="pill">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
     </div>
-    <div class="lesson">
-      <div class="player">
-      <video id="lesson" aria-label="Разбор маркетинг-плана Greenleaf" controls playsinline preload="metadata" width="540" height="304" poster="../partner/cover.jpg">
-        <source src="../partner/marketing.mp4" type="video/mp4"/>
-        <a href="../partner/marketing.mp4">Открыть видео MP4</a>
-      </video></div>
-      <div class="lesson-tools">
-        <details id="chapters">
-          <summary>Главы видео <span>10:20</span></summary>
-          <div>{chapters.map(([time,name])=><button type="button" data-time={time}><span>{stamp(time)}</span>{name}</button>)}</div>
-        </details>
-        <a href="../partner/marketing.mp4" rel="noopener" target="_blank">MP4 <svg class="ne"><use href="#arr"/></svg></a>
-        <a href="../partner/original.mp4" rel="noopener" target="_blank">Оригинал <svg class="ne"><use href="#arr"/></svg></a>
-      </div>
-      <p id="video-status" role="status" hidden>Загружается видео…</p>
-      <p id="video-error" role="status" hidden>Не удалось воспроизвести видео. Попробуйте открыть MP4 или оригинал по ссылкам выше.</p>
-    </div>
+    <div class="plan-intro"><p>За саму регистрацию бонусов нет. Посмотрите, как меняется сумма бонусов, когда в команде появляются новые участники.</p>
+    <div class="actions"><a href="#calculator" class="pill">Перейти к расчёту <svg><use href="#arr"/></svg></a></div></div>
   </div>
 </section>
 <section class="wrap block" id="calculator" aria-labelledby="calc-title">
@@ -77,32 +51,33 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
       <button data-view="simple" aria-pressed="true">Для новичка</button>
       <button data-view="expert" aria-pressed="false">Для партнёра</button>
     </div>
-    <div class="period" role="group" aria-label="Вид расчёта">
-      <button type="button" data-mode="daily" aria-pressed="true">За день</button>
-      <button type="button" data-mode="monthly" aria-pressed="false">За месяц</button>
-    </div>
   </div>
   <noscript>Для расчёта включите JavaScript в браузере.</noscript>
   <div class="calculation">
     <div class="inputs">
       <a id="quick-result" href="#breakdown"><span>К расчёту ↓</span><b id="quick-total"></b></a>
       <div id="examples">
-        <h3 id="question">Сколько человек купили набор?</h3>
+        <h3 id="question">Сколько человек купили наборы?</h3>
         <div class="scenarios" role="group" aria-labelledby="question">
           {[2,4,10,0].map(n=><button data-sample={n} aria-pressed={n===2?'true':'false'}>{n ? n+(n===10?' человек':' человека'):'Свой вариант'}</button>)}
         </div>
       </div>
       <label class="package">Ваш пакет
         <select id="tier">
-          {['Бронза · 55 PV','Серебро · 110 PV','Золото · 165 PV','Платина · 275 PV','Бриллиант · 825 PV','Корона · 1 650 PV'].map((name,i)=><option value={i} selected={i===3}>{name}</option>)}
+          {tiers.map((name,i)=><option value={i+3}>{name}</option>)}
         </select>
+      </label>
+      <label id="buyer-field" class="package">Пакет участников команды
+        <select id="buyer-tier">{tiers.map((name,i)=><option value={i+3}>{name}</option>)}</select>
       </label>
       <p id="mode-help"></p>
       <div id="simple">
         <div id="day">
+          <div class="growth"><button id="grow" class="pill" type="button">Каждый приглашает двоих</button>
+<p id="growth-help">Покажем по шагам, как растёт команда. Сначала вы приглашаете двоих, затем каждый из них приглашает ещё двоих.</p></div>
           <div class="tree">
             <h3>Ваша команда</h3>
-            <p class="tree-help">Нажмите на номер, чтобы переместить человека вместе с его веткой. Изменение численности групп выстроит их заново по одному человеку на каждом уровне.</p>
+            <p class="tree-help">Нажмите на номер, чтобы переместить человека вместе с его веткой. При изменении численности сначала заполняются верхние уровни.</p>
             <div class="tree-scroll" tabindex="0" role="group" aria-label="Бинарное дерево команды">
               <div id="binary-map"></div>
             </div>
@@ -125,30 +100,11 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
           <div class="slider"><label for="invited">Скольких из них пригласили вы?</label><b id="invited-value"></b>
             <input id="invited" type="range" min="0" max="2" value="2"/></div>
           <p id="referral"></p>
-          <div class="slider"><label for="depth">Сколько уровней засчитали?</label><b id="depth-value"></b>
-            <input id="depth" type="range" min="0" max="1" value="1" aria-describedby="level-note"/></div>
-          <p id="level-note"></p>
-          <details class="tip" id="level-tip">
-            <summary>Закрытые уровни <span id="level-count"></span></summary>
-            <p>В видео двое партнёров на одном уровне купили по набору «Платина» — один слева, другой справа. Для своего расчёта укажите, сколько уровней вам засчитали. Если пока не знаете, поставьте 0.</p>
-            <label class="package">Закрыто за день <span class="amount"><input id="levels" value="1" aria-describedby="level-note errors" inputmode="numeric" maxlength="3"/><span>шт.</span></span></label>
-            <button data-time="81">Разбор в видео · 1:21</button>
-          </details>
-        </div>
-        <div id="month" hidden>
-          <div class="slider"><label for="buyers">Сколько человек купили снова?</label><b id="buyers-value"></b>
-            <input id="buyers" type="range" min="0" max="100" value="2"/></div>
-          <div class="figures">
-            <label>В среднем на человека<span class="amount"><input id="average" value="30" inputmode="decimal" maxlength="6"/><span>PV</span></span></label>
-            <label>Ваши покупки<span class="amount"><input id="self" value="30" inputmode="decimal" maxlength="12"/><span>PV</span></span></label>
-          </div>
-          <label class="active-check"><input id="active" type="checkbox" checked/>Моих покупок достаточно для бонуса за команду</label>
-          <p id="eligibility"></p>
         </div>
       </div>
       <div id="expert" hidden>
       <div class="figures">
-      {fields.map(([id,label,unit],i)=><label data-field={id} hidden={i>=6}>
+      {fields.map(([id,label,unit])=><label data-field={id}>
         <span>{label}</span>
         <span class="amount"><input id={id} inputmode={id==='pairs'?'numeric':'decimal'} maxlength="12" autocomplete="off" placeholder="0" aria-describedby="errors"/><span>{unit}</span></span>
       </label>)}
@@ -160,42 +116,25 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
         <p>PV — баллы за товары. Пакету «Платина» соответствует 275 PV. Бонусы зависят от баллов.</p>
         <div id="day-help">
           <p>У вас две группы партнёров. Посмотрите, куда попал каждый новый покупатель. Если все в одной группе, командный бонус равен нулю.</p>
-          <button data-time="61">Как устроены группы · 1:01</button>
-          <button data-time="109">Как считать в рублях · 1:49</button>
-        </div>
-        <div id="month-help" hidden>
-          <p>Первый уровень — ваши партнёры, второй — их партнёры. Учитывайте только те покупки, которые подходят для бонуса по вашему рангу.</p>
-          <button data-time="269">Покупки команды · 4:29</button>
-          <button data-time="303">Свои покупки · 5:03</button>
         </div>
       </details>
+      <label class="active-check" id="lesson-option"><input id="whole-rubles" type="checkbox"/>Суммы из примера Алии в целых рублях</label>
       <p role="alert" id="errors"></p>
       <div class="actions"><button type="button" class="textlink" id="example" hidden>Подставить пример</button><button type="button" id="reset">Сбросить</button></div>
     </div>
     <div class="result-column">
       <section id="breakdown" class="receipt" aria-labelledby="period-title">
-        <h3 id="period-title">Бонусы за день</h3>
+        <h3 id="period-title">Пример бонусов за всю команду</h3>
         <output id="total" aria-live="polite">0 ₽</output>
         <div class="breakdown" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <p id="scenario"></p>
         <dl id="items"></dl>
-        <p id="without-levels" hidden></p>
+        <p id="increment" hidden></p>
         <p id="limits"></p>
-        <p class="notice">Это пример расчёта по видео. Доход не гарантирован. Расходы и налоги не учтены.</p>
+        <p class="notice">Пример для новой команды без учёта прежних начислений, лимитов, расходов и налогов. Доход не гарантирован.</p>
         <button id="discuss">Обсудить мой расчёт с Алией <svg class="ne" aria-hidden="true"><use href="#arr"/></svg></button>
       </section>
-      <details class="formula"><summary>Как получилась сумма</summary><div id="math"></div></details>
-    </div>
-  </div>
-</section>
-<section class="notes tint">
-  <div class="wrap block split">
-    <div><h2>Что важно учесть</h2><p>Перед регистрацией уточните у Алии действующие условия для вашего пакета и статуса.</p><a href="../#contacts" class="pill">Спросить Алии <svg class="ne"><use href="#arr"/></svg></a></div>
-    <div>
-      <details><summary>Чем отличаются PV и рубли?</summary><p>PV — баллы, которые компания присваивает товарам и наборам. В расчёте участвуют баллы, а не цена покупки. Пакету «Платина» соответствует 275 PV.</p></details>
-      <details><summary>Что считать закрытым уровнем?</summary><p>В примере из видео партнёры слева и справа на одной глубине приобрели по пакету «Платина». За такой уровень начисляют 88 условных единиц. Укажите число подтверждённых уровней для выбранного пакета. Для смешанных пар уточните расчёт у Алии.</p></details>
-      <details><summary>Как учитываются покупки за месяц?</summary><p>Введите только объём, за который вам положен бонус. Он зависит от личной активности, ранга и того, какие уровни компания учитывает. Для первых трёх пакетов в видео указано ограничение до 10-го уровня, для «Платины» и выше — до 50-го. Возврат за свои покупки начисляют в следующем месяце.</p></details>
-      <details><summary>Какие выплаты остались за рамками расчёта?</summary><p>Дневные бонусы за регистрации, уровни и купоны считаются отдельно от ежемесячных бонусов за покупки. Калькулятор не умножает один день на 30. Лидерские бонусы и премии директоров зависят от квалификации и оборота компании, поэтому в сумму не входят.</p></details>
+      <p class="rate" id="rate"></p>
     </div>
   </div>
 </section>
@@ -204,7 +143,7 @@ const stamp=(time:number)=>Math.floor(time/60)+':'+String(time%60).padStart(2,'0
   <div class="dhead"><h2 id="move-title">Переместить участника</h2><button id="cancel-move" aria-label="Закрыть">×</button></div>
   <p id="move-context"></p>
   <label class="package">Свободное место<select id="destination"></select></label>
-  <p>После перемещения укажите заново, сколько уровней вам засчитали. Личные приглашения сохранятся.</p>
+  <p>Уровни пересчитаются автоматически. Число личных приглашений сохранится.</p>
   <button class="pill" id="apply-move">Переместить</button>
 </dialog>
 <dialog id="draft" aria-labelledby="draft-title">

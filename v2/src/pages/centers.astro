@@ -10,12 +10,14 @@ const cities=[...cityNames].sort((a,b)=>a.localeCompare(b,'ru'))
   <title>Сервисные центры Greenleaf</title>
   <meta name="description" content="Города, в которых представлены сервисные центры Greenleaf."/>
   <meta name="robots" content="noindex,nofollow"/><meta name="referrer" content="no-referrer"/>
+  <link rel="preload" href="../geologica-cyrillic-full-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="../onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="icon" href="../m/p1.png"/><link rel="stylesheet" href="../main.css"/>
 </head>
 <body id="top">
 <Symbols/>
 <header><div class="wrap bar">
-  <a class="brand" href="../"><span class="brand-mark"><img src="../m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
+  <a class="brand" aria-label="Greenleaf — на главную" href="../"><span class="brand-mark"><img src="../m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a>
   <div class="actions center-nav"><a class="textlink" href="../">На главную</a><a class="pill" href="../#contacts">Связаться</a></div>
 </div></header>
 <main>
@@ -47,6 +49,7 @@ const cities=[...cityNames].sort((a,b)=>a.localeCompare(b,'ru'))
   .centers-hero p{max-width:45ch;margin:20px 0}
   .center-nav{justify-content:flex-end;gap:12px}
   .center-nav .textlink{white-space:nowrap}
+  .centers{min-height:100svh}
   .centers .heading{align-items:baseline;gap:12px;flex-wrap:wrap}
   #city-count{color:#456151;font-size:.95rem;font-weight:600}
   .city-search{display:flex;align-items:center;gap:14px;max-width:650px;border:1px solid var(--line);border-radius:18px;padding:8px 18px;margin-block:24px 32px;background:var(--paper)}
@@ -68,5 +71,5 @@ const cities=[...cityNames].sort((a,b)=>a.localeCompare(b,'ru'))
   .city summary:focus-visible{outline-offset:-4px;border-radius:16px}
   .empty{padding:24px;background:#eef3e8;border-radius:18px}
   @media(max-width:600px){.center-nav .pill{min-height:42px;padding-inline:15px}.center-nav{gap:6px}.center-nav .textlink{font-size:.82rem}.city-list{grid-template-columns:1fr}.city summary{min-height:60px}.city-search{padding-inline:12px;gap:8px}}
-  @media(max-width:370px){.center-nav .textlink{display:none}}
+  @media(max-width:440px){.center-nav .textlink{display:none}}
 </style>

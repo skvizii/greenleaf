@@ -28,7 +28,7 @@ h1,h2,.steps strong{font-family:Geologica,Arial,sans-serif;font-weight:485;lette
 .profile{gap:13px;width:fit-content;font-size:.99rem}.profile img{width:54px;height:54px;object-fit:cover;border-radius:50%}.profile small{display:block;font-size:.83rem;color:#45574c}.profile svg{width:17px;margin-left:5px}.profile:hover b{text-decoration:underline}
 .pager{position:absolute;right:0;bottom:3vw;gap:15px;font-variant-numeric:tabular-nums;font-size:.86rem;font-weight:700;background:#fffef9eb;border-radius:40px;padding:5px 6px}
 .circle{border:1px solid #b1b8ad;transition:background .2s,color .2s}.prev svg{transform:rotate(180deg)}.pager .circle{border:none}
-.block{padding-block:clamp(58px,6.3vw,110px)}#catalog{padding-top:clamp(42px,4.2vw,80px)}h2{font-size:clamp(2rem,3.35vw,3.65rem);line-height:1.06}.heading{margin-bottom:32px;gap:16px;flex-wrap:wrap}.textlink{gap:14px;font-weight:650;padding:8px 0}.foot{margin:22px 0 0}.tint{background:var(--tint)}.split{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:7%}.split p,#partner p{margin:22px 0 28px}.film-panel{position:relative;min-width:0}
+.block{padding-block:clamp(58px,6.3vw,110px)}#catalog{padding-top:clamp(42px,4.2vw,80px)}h2{font-size:clamp(2rem,3.35vw,3.65rem);line-height:1.06}.heading{margin-bottom:32px;gap:16px;flex-wrap:wrap}.textlink{gap:14px;font-weight:650;padding:8px 0}.foot{margin:22px 0 0;justify-content:flex-end}.tint{background:var(--tint)}.split{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:7%}.split p,#partner p{margin:22px 0 28px}.film-panel{position:relative;min-width:0}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .film video.ready{opacity:1}
 .preview-toggle{position:absolute;z-index:1;right:12px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#10291dd9;color:white}
@@ -289,3 +289,11 @@ footer .brand-mark svg{top:-22%}
 }
 
 .category.still img[src*="covers/"]{object-position:center top}
+
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:26px;margin-top:40px}
+.paths article{border-top:1px solid #ffffff50;padding-top:24px}
+.paths svg{width:54px;height:54px;fill:none;stroke:#e0efb9;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.paths h3{margin:14px 0 8px;font-size:1.28rem}
+#partner .paths p{font-size:1rem;margin:0;line-height:1.55}
+.paths a{color:#e0efb9;margin-top:12px}
+.kit-example{display:block;width:min(100%,430px);margin-inline:auto}

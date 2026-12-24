@@ -8,14 +8,13 @@ const covers=[[0,2,1,3,8],[4,6,5,7,9]]
 const photos=['naborkrem15.jpg','../covers/perfume.png','../covers/hair.png','../covers/body.png','../covers/teeth.png','../covers/hygiene.png','../covers/children.png','../covers/health.png','../covers/home.png','../covers/accessories.png']
 const counts=categories.map((_,i)=>products.filter(row=>row[0]===i).length)
 const countLabel=(n:number)=>n+' '+(n%100>=11&&n%100<=14?'товаров':n%10===1?'товар':[2,3,4].includes(n%10)?'товара':'товаров')
-const names=['Фиолетовый','Кремовый','«Здоровье» со стаканом Kardli']
+const names=['Фиолетовый','Белый','С турмалиновым стаканом']
 const videos=['Презентация компании','Greenleaf по всему миру','Сертификаты','Greenleaf в России','Что такое Greenleaf','Фоновый ролик Greenleaf']
 const social=[['Telegram','https://t.me/+79053170270'],['WhatsApp','https://wa.me/79053170270'],['ВКонтакте','https://vk.ru/aliyainvest'],['Позвонить','tel:+79053170270']]
-const external="https://xn--80aaajcmapeahqleykmtil0bk6a7d8m.xn--p1ai/виталий-бугров-г-клин/"
 const qa=[
-['Как заказать продукцию?','Выберите товар в каталоге и отправьте Алии его название или артикул. У неё можно уточнить наличие, текущую цену и условия доставки.'],
+['Как заказать продукцию?','Выберите товар в каталоге и отправьте Алие его название или артикул. У неё можно уточнить наличие, текущую цену и условия доставки.'],
 ['Чем отличаются цены в каталоге?','Первая цена указана для покупателя, вторая — для партнёра. Для некоторых товаров в прайсе отдельно указаны купоны. Уточните у Алии, как их использовать.'],
-['Чем отличаются стартовые наборы «Платина»?','Оба дают 275 PV. За 28 900 ₽ вы выбираете один из трёх базовых наборов — «Фиолетовый», «Кремовый» или «Здоровье» со стаканом Kardli. Компания отправляет выбранный набор бесплатно. За 35 000 ₽ доступен один состав — «Здоровье» с маслом криля, зубной пастой и мылом. Наличие уточните у Алии.'],
+['Чем отличаются стартовые наборы «Платина»?','Оба варианта дают 275 PV. За 28 900 ₽ можно выбрать фиолетовый или белый набор либо набор с турмалиновым стаканом. Пять наименований зависят от наличия на складе. У набора «Здоровье» за 35 000 ₽ фиксированный состав из 20 товаров.'],
 ['Как рассчитывается вознаграждение?','В презентации описаны ежедневные и ежемесячные выплаты. Право на них и сумма зависят от выполнения условий партнёрской программы. Обсудите с Алией правила и расходы до оплаты пакета.']]
 const scenes=[[[32,63,62,43],[34,80,65,38],[18,71.5,59,49],[44,66,70,21]],[[68,63,63,43],[69,72,60,49],[71,81,65,39],[70,66,70,20]],[[206,63,63,40],[207,74,59,49],[221,84,65,37],[209,68,70,29]]]
 ---
@@ -70,7 +69,7 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <img loading="eager" decoding="async" fetchpriority="low" src={'./m/'+photos[i]} alt=""/>
 <span class="cat-copy"><span>{categories[i]}</span><small>{countLabel(counts[i])}</small></span><svg class="ne"><use href="#arr"/></svg>
 </button>)}</div>)}</div>
-<div class="heading foot"><a class="textlink" href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF <svg class="ne"><use href="#arr"/></svg></a>
+<div class="heading foot">
 <div class="actions"><span id="spread-number" aria-live="polite">01 / 02</span>{['Назад','Вперёд'].map((a,i)=><button class={'circle '+(i?'next':'prev')} aria-label={a+' по категориям'}><svg><use href="#arr"/></svg></button>)}</div></div>
 </section></div>
 <section id="about" class="tint"><div class="wrap block split">
@@ -88,18 +87,37 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 </div></section>
 <section id="partner"><div class="wrap block">
 <div class="partner-feature">
-<div><div class="eyebrow">Партнёрство</div><h2>Как стать партнёром</h2>
-<p>Партнёры приглашают новых покупателей и участников в свою команду. Размер вознаграждения зависит от условий программы. Доход не гарантирован.</p>
+<div><div class="eyebrow">Партнёрство</div><h2>Четыре способа сотрудничать с Greenleaf</h2>
+<p>Вы можете начать с покупок для себя. Если захотите работать с Greenleaf, я расскажу, как устроены продажи и как открыть сервисный центр.</p>
 <div class="actions"><button class="pill" data-chat>Обсудить с Алией <svg class="ne"><use href="#arr"/></svg></button><button class="pill light" data-slides>Презентация · 27 слайдов</button></div>
 <a class="textlink marketing-link" href="./marketing/">Маркетинг и калькулятор доходов <svg><use href="#arr"/></svg></a></div>
 <div class="portraits">
 <button class="team-photo" data-photo="22" aria-label="Команда на сцене. Открыть слайд 23"><img loading="lazy" src="./m/p40.jpg" alt="Участники встречи Greenleaf на сцене"/></button>
 <button class="guests-photo" data-photo="21" aria-label="Гости встречи. Открыть слайд 22"><img loading="lazy" src="./m/p39.jpg" alt="Гости в зале на встрече Greenleaf"/></button>
 </div></div>
+<div class="paths">
+  <article>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 21h38l5 36H8zM23 27V16a9 9 0 0 1 18 0v11"/><path d="M24 46q0-13 18-13-3 17-18 13l9-7"/></svg>
+    <h3>Умный покупатель</h3><p>Выбирайте товары для себя и семьи. В карточке товара можно сравнить обычную цену с партнёрской.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M28 42H16L6 51V18q0-9 10-9h27q9 0 9 9v8M17 21h24M17 30h11"/><path d="M45 55 33 43a8 8 0 0 1 12-10 8 8 0 0 1 12 10z"/></svg>
+    <h3>Рекомендации</h3><p>Делитесь впечатлениями о продуктах. За покупки по вашей рекомендации можно получить бонус по условиям программы.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 31v24h44V31M6 24l6-14h40l6 14q0 12-13 5-7 7-13 0-7 7-13 0-13 7-13-5zM19 29l3-19m10 19V10m13 19-3-19M18 55V39h12v16m8-16h9v8h-9z"/></svg>
+    <h3>Свой магазин</h3><p>Продавайте товары в розницу. Например, при закупке за 250 ₽ и продаже за 500 ₽ наценка составит 100%. Из разницы нужно вычесть расходы.</p>
+  </article>
+  <article>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 27l20-9 20 9v21l-20 9-20-9zM6 27l20 9 20-9M26 36v21M16 23l20 9v9M47 29Q27 7 47 5q20 2 0 24z"/><circle cx="47" cy="15" r="3"/></svg>
+    <h3>Сервисный центр</h3><p>Помогайте партнёрам получать заказы в вашем городе. Условия открытия центра и вознаграждение обсудите с Алией.</p>
+    <a class="textlink" href="./centers/">Посмотреть города →</a>
+  </article>
+</div>
 <div class="steps">
-  <div><strong>28 900 ₽</strong><h3>«Платина» · 275 PV</h3><p>Разовый платёж за стартовый пакет. Выберите один из трёх базовых наборов.</p><a class="textlink" href="#sets">Сравнить три состава <svg><use href="#arr"/></svg></a></div>
+  <div><strong>28 900 ₽</strong><h3>«Платина» · 275 PV</h3><p>Разовый платёж за стартовый пакет. Выберите один из трёх базовых наборов.</p><a class="textlink" href="#sets">Посмотреть три набора <svg><use href="#arr"/></svg></a></div>
   <div><strong>35 000 ₽</strong><h3>«Платина» · 275 PV</h3><p>Стартовый набор «Здоровье» с маслом криля. Один фиксированный состав из 20 товаров.</p><a class="textlink" href="#health">Посмотреть состав <svg><use href="#arr"/></svg></a></div>
-  <div><strong>50%</strong><h3>Скидка в презентации</h3><p>После регистрации вы получаете партнёрское место в системе. У некоторых товаров скидка отличается от 50%. Сверьте обе цены в каталоге.</p></div>
+  <div><strong>50%</strong><h3>Скидка в презентации</h3><p>После регистрации вы получаете партнёрское место в системе. Сама регистрация дохода не приносит.</p></div>
 </div>
 </div></section>
 <section id="health" class="wrap block health" aria-labelledby="health-title">
@@ -113,29 +131,29 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
       <li><b>5</b><span>кусков питательного мыла Greenleaf с молоком горной козы</span></li>
     </ul>
     <div class="actions"><button class="pill" data-chat>Уточнить наличие <svg class="ne"><use href="#arr"/></svg></button>
-    <a class="textlink" href="./marketing/#calculator">Рассчитать доход <svg><use href="#arr"/></svg></a></div>
+    </div>
   </div>
   <a class="health-photo" href="./partner/health.jpg" target="_blank" rel="noopener">
     <div><img src="./partner/health.jpg" width="1024" height="1280" loading="lazy" alt="Масло криля Nilrich, зубная паста CARICH и мыло Greenleaf"/></div>
     <span>Открыть листовку целиком <svg class="ne"><use href="#arr"/></svg></span>
   </a>
 </section>
-<div class="grove grove-sets"><section class="wrap block" id="sets"><div class="eyebrow">Платина · 28 900 ₽ · 275 PV</div><div class="heading"><h2>Стартовые наборы «Платина»</h2><button class="textlink" data-compare>Сравнить состав <svg><use href="#arr"/></svg></button></div>
-<p class="kit-intro">В стартовый пакет входит один набор на выбор. Каждый даёт 275 PV, как и набор «Здоровье» с маслом криля за 35 000 ₽.</p>
-<div class="sets">{names.map((n,i)=><button data-kit={i}><img src={'./m/p'+(45+i)+'.png'} loading="lazy" alt=""/><b>{n}</b><span>Состав набора <svg><use href="#arr"/></svg></span></button>)}</div><a class="textlink kit-calc" href="./marketing/#calculator">Рассчитать бонусы для «Платины» <svg><use href="#arr"/></svg></a></section></div>
+<div class="grove grove-sets"><section class="wrap block" id="sets"><div class="eyebrow">Платина · 28 900 ₽ · 275 PV</div><div class="heading"><h2>Стартовые наборы «Платина»</h2><button class="textlink" data-compare>Сравнить наборы <svg><use href="#arr"/></svg></button></div>
+<p class="kit-intro">В стартовый пакет входит один набор на выбор. На фото показаны примеры. Пять наименований в каждом наборе зависят от наличия на складе.</p>
+<div class="sets">{names.map((n,i)=><button data-kit={i}><img src={'./m/p'+(45+i)+'.png'} loading="lazy" alt=""/><b>{n}</b><span>О наборе <svg><use href="#arr"/></svg></span></button>)}</div></section></div>
 <section class="wrap block split" id="faq"><h2>Частые вопросы</h2><div>{qa.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 <section class="tint" id="contacts"><div class="wrap block split">
 <img src="./aliya.jpeg" loading="lazy" alt="Алия Исламова" class="portrait"/>
 <div><div class="eyebrow">Казань</div><h2>Алия Исламова</h2><p>Помогу подобрать продукцию, разобраться в ценах и условиях партнёрства. Напишите мне в удобном мессенджере.</p><p><a href="tel:+79053170270">+7 (905) 317-02-70</a> · WhatsApp, Telegram, MAX</p>
 <div id="channels">{social.map(([a,url])=><a href={url} class="row" target="_blank" rel="noopener noreferrer">{a} <svg class="ne"><use href="#arr"/></svg></a>)}</div></div></div></section>
 </main>
-<footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Алия Исламова · Казань</small><a href={external} target="_blank" rel="noopener noreferrer">Исходный каталог ↗</a><a href="#top">Наверх ↑</a></footer>
+<footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Алия Исламова · Казань</small><a href="#top">Наверх ↑</a></footer>
 <dialog id="shop" aria-label="Каталог продукции">
 <div class="dhead"><h2>Каталог</h2><button data-close aria-label="Закрыть">×</button></div>
 <div class="filters"><input type="search" aria-label="Найти товар" placeholder="Название или артикул"/><select aria-label="Категория"><option value="-1">Все категории</option>{categories.map((s,i)=><option value={i}>{s}</option>)}</select><select aria-label="Раздел"></select></div>
 <div class="results" role="status"></div><div class="grid"></div><button class="pill more">Показать ещё</button>
 <p>Здесь представлена часть ассортимента. Наличие, цены и условия использования купонов уточняйте у Алии.</p>
-<div class="actions"><button class="pill" data-chat>Написать Алии</button><a href="./m/price.pdf" target="_blank" rel="noopener">Прайс-лист PDF ↗</a><a href={external} target="_blank" rel="noopener">Исходный каталог ↗</a></div>
+<div class="actions"><button class="pill" data-chat>Написать Алие</button></div>
 </dialog>
 <dialog id="view" aria-labelledby="title"><div class="dhead"><h2 id="title"></h2><button data-close aria-label="Закрыть">×</button></div><div class="content"></div></dialog>
 <dialog id="chat" aria-label="Связаться с Алией"><div class="dhead"><h2>Алия Исламова</h2><button data-close aria-label="Закрыть">×</button></div><p>Выберите, где вам удобнее написать.</p></dialog>

@@ -227,3 +227,12 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 #move .package,#move .pill{margin:18px 0}
 #move p{font-size:.94rem}
 #cancel-move{min-width:44px;height:44px;font-size:1.5rem;text-align:center}
+
+.plan-intro p{max-width:40ch;font-size:clamp(1.05rem,1.35vw,1.3rem);margin-bottom:20px}
+.growth{margin-block:20px}
+.growth .pill{white-space:normal;height:auto;padding:14px 22px}
+#growth-help,.rate{font-size:.94rem;line-height:1.55;margin-top:12px}
+#increment{font-weight:600;color:#e0efb9}
+#buyer-field{margin-top:14px}
+#buyer-field[hidden]{display:none}
+#calculator #quick-result{position:static}
