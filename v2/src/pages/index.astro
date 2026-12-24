@@ -2,6 +2,7 @@
 import Symbols from '../Symbols.astro'
 import geom from '../geom.json'
 import products from '../products.json'
+const teamRole='Основатель команды «Изумруд»'
 const sections={catalog:'Продукция',about:'О компании',partner:'Партнёрство',marketing:'Маркетинг',faq:'Вопросы',contacts:'Контакты'}
 const categories=['Уход за лицом','Макияж и парфюм','Уход за волосами','Уход за телом','Уход за зубами','Личная гигиена','Для детей','Здоровье','Для дома','Другие товары']
 const covers=[[0,2,1,3,8],[4,6,5,7,9]]
@@ -58,7 +59,7 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <p>Косметика, средства для ухода за собой и&nbsp;товары для дома от Greenleaf</p>
 <div class="actions"><a href="#catalog" class="pill">Смотреть каталог <svg><use href="#arr"/></svg></a><a href="#partner" class="pill light">Стать партнёром</a></div>
 </div>
-<a class="profile" href="#contacts"><img src="./aliya.jpeg" alt=""/><span><b>Алия Исламова</b><small>Казань</small></span><svg class="ne"><use href="#arr"/></svg></a>
+<a class="profile" href="#contacts"><img src="./aliya.jpeg" alt=""/><span><b>Алия Исламова</b><small>{teamRole}</small><small>Казань</small></span><svg class="ne"><use href="#arr"/></svg></a>
 <div class="pager"><button class="circle prev" aria-label="Предыдущая коллекция"><svg><use href="#arr"/></svg></button><span aria-live="polite">01 / 03</span><button class="circle next" aria-label="Следующая коллекция"><svg><use href="#arr"/></svg></button></div>
 </div>
 </section>
@@ -144,7 +145,7 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <section class="wrap block split" id="faq"><h2>Частые вопросы</h2><div>{qa.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 <section class="tint" id="contacts"><div class="wrap block split">
 <img src="./aliya.jpeg" loading="lazy" alt="Алия Исламова" class="portrait"/>
-<div><div class="eyebrow">Казань</div><h2>Алия Исламова</h2><p>Помогу подобрать продукцию, разобраться в ценах и условиях партнёрства. Напишите мне в удобном мессенджере.</p><p><a href="tel:+79053170270">+7 (905) 317-02-70</a> · WhatsApp, Telegram, MAX</p>
+<div><div class="eyebrow">Казань</div><h2>Алия Исламова</h2><p class="team-role">{teamRole}</p><p>Помогу подобрать продукцию, разобраться в ценах и условиях партнёрства. Напишите мне в удобном мессенджере.</p><p><a href="tel:+79053170270">+7 (905) 317-02-70</a> · WhatsApp, Telegram, MAX</p>
 <div id="channels">{social.map(([a,url])=><a href={url} class="row" target="_blank" rel="noopener noreferrer">{a} <svg class="ne"><use href="#arr"/></svg></a>)}</div></div></div></section>
 </main>
 <footer class="wrap"><a href="#top" class="brand"><span class="brand-mark"><img src="./m/p1.png" alt=""/><svg aria-hidden="true" viewBox="0 0 64 48"><use href="#winter"/></svg></span>Greenleaf</a><small>© 2026 Алия Исламова · Казань</small><a href="#top">Наверх ↑</a></footer>
@@ -156,5 +157,5 @@ return <button aria-label={String(products.find(p=>p[6]==='c'+n+'.png')?.[2])} d
 <div class="actions"><button class="pill" data-chat>Написать Алие</button></div>
 </dialog>
 <dialog id="view" aria-labelledby="title"><div class="dhead"><h2 id="title"></h2><button data-close aria-label="Закрыть">×</button></div><div class="content"></div></dialog>
-<dialog id="chat" aria-label="Связаться с Алией"><div class="dhead"><h2>Алия Исламова</h2><button data-close aria-label="Закрыть">×</button></div><p>Выберите, где вам удобнее написать.</p></dialog>
+<dialog id="chat" aria-label="Связаться с Алией"><div class="dhead"><h2>Алия Исламова</h2><button data-close aria-label="Закрыть">×</button></div><p class="team-role">{teamRole}</p><p>Выберите, где вам удобнее написать.</p></dialog>
 </body></html>

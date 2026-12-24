@@ -297,3 +297,5 @@ footer .brand-mark svg{top:-22%}
 #partner .paths p{font-size:1rem;margin:0;line-height:1.55}
 .paths a{color:#e0efb9;margin-top:12px}
 .kit-example{display:block;width:min(100%,430px);margin-inline:auto}
+
+#contacts .team-role,#chat .team-role{margin:6px 0 16px;font-weight:600;color:#45574c}
